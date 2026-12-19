@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マイ資産管理の使い方 | Balance Works</title>
+<meta name="description" content="マイ資産管理の操作ガイド。資産の登録、ダッシュボードの編集、配当、シミュレーション、通知設定、機種変更まで、実際の画面で説明します。">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+#contents{padding:32px 0 0}
+#contents .intro-copy{color:var(--muted)}
+#contents h2{font-size:18px;margin-bottom:15px}
+.guide-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.guide-menu a{display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);text-decoration:none}
+.guide-menu a:hover,.lesson a{color:var(--accent);text-decoration:underline}
+.guide-menu span{color:var(--accent);font-weight:700;font-size:12px;font-variant-numeric:tabular-nums}
+.guide-menu a:after{content:"↓";margin-left:auto;color:var(--accent)}
+.chapter-line{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.chapter-line .eyebrow{font-size:12px;margin:0;letter-spacing:1px}
+.chapter-line a{font-size:13px;padding:6px 0}
+.lesson{padding:42px 0;border-bottom:1px solid var(--line)}
+.lesson h2{font-size:clamp(21px,4vw,26px)}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin:24px 0}
+.action{display:grid;gap:12px;align-content:start}
+.lesson h3{font-size:18px;line-height:1.6}
+.lesson p:not(.eyebrow),.lesson dd{font-size:15px;line-height:1.9}
+.actions img{width:min(100%,312px);height:auto;aspect-ratio:100/182;object-fit:cover;object-position:top;margin:8px auto 0;border-radius:14px;box-shadow:0 6px 18px #152e461a}
+.actions img.form{aspect-ratio:1206/2622}
+.lesson aside{background:var(--soft);border-left:3px solid var(--mint);padding:16px 20px;font-size:15px}
+.lesson aside.warning{margin-top:20px;background:#fff6e5;border-color:#ce8529}
+.explain{margin:28px 0}
+.explain h3{margin-bottom:10px}
+.explain dl{display:grid;grid-template-columns:5em 1fr;gap:12px;margin:16px 0}
+.explain dt{font-weight:bold;color:var(--accent)}
+.explain dd{margin:0}
+.lesson details{border:1px solid var(--line);margin-top:16px;border-radius:12px}
+.lesson summary{font-size:15px}
+.lesson details p{color:var(--ink)}
+@media(min-width:681px){
+ .actions:not(.single) .action{grid-row:span 3;grid-template-rows:subgrid}
+ .single{display:block}
+ .single .action{grid-template-columns:1fr 312px;grid-template-rows:auto 1fr;column-gap:44px}
+ .single img{grid-area:1/2/3/3;margin:0}
+}
+@media(max-width:680px){
+ .guide-menu,.actions{grid-template-columns:1fr}
+ .guide-menu a{min-height:45px;font-size:14px}
+ .actions{gap:36px}
+ .lesson{padding:32px 0}
+ .lesson details{padding:0 12px}
+}
+</style>
+
+</head>
+<body id="top">
+<header><div class="container header-inner">
+<a class="brand" href="../../"><img src="../../images/balance-works.svg" width="34" height="34" alt="">Balance Works</a>
+<a href="../../myshisankanri-support/">サポート</a>
+</div></header>
+<main>
+<div class="intro"><div class="container">
+<p class="eyebrow">USER GUIDE</p>
+<h1>マイ資産管理の使い方</h1>
+<p class="intro-copy">初めての方は「株式・投資信託」から。銀行残高だけで管理する場合は「口座・ローン」から始められます。<br>画像はiPhoneでの操作例で、金額はサンプルです。</p>
+</div></div>
+<div class="container narrow">
+<section id="contents">
+<h2>目的から探す</h2>
+<nav class="guide-menu" aria-label="使い方の目次">
+<a href="#add"><span>01</span>株式・投資信託</a>
+<a href="#accounts"><span>02</span>口座・ローン</a>
+<a href="#balance"><span>03</span>ダッシュボード</a>
+<a href="#stocks"><span>04</span>絞り込み・並べ替え</a>
+<a href="#watch"><span>05</span>ウォッチリスト</a>
+<a href="#income"><span>06</span>配当実績の入力</a>
+<a href="#forecast"><span>07</span>配当予想・カレンダー</a>
+<a href="#auto"><span>08</span>自動記録</a>
+<a href="#history"><span>09</span>手動記録・月別推移</a>
+<a href="#simulation"><span>10</span>資産・配当の試算</a>
+<a href="#users"><span>11</span>ユーザー・広告非表示</a>
+<a href="#settings"><span>12</span>表示・通知・ウィジェット</a>
+<a href="#backup"><span>13</span>バックアップ・機種変更</a>
+</nav>
+<p class="intro-copy">画面幅によって下部のタブは「ホーム」「資産」「入力」「試算」「設定」と短く表示されます。</p>
+</section>
+<section class="lesson" id="add">
+<div class="chapter-line"><p class="eyebrow">01　データ入力</p><a href="#contents">目次へ ↑</a></div>
+<h2>株式・投資信託を登録する</h2>
+<div class="actions">
+<div class="action">
+<h3>1. 登録先の口座を開く</h3>
+<p>「データ入力」→「資産」→「保有資産」で「銘柄別」を選びます。口座名の左にある ▶ をタップします。</p>
+<img src="accounts.webp" alt="特定（一般）口座やNISAが並ぶ保有資産の画面" loading="lazy">
+</div>
+<div class="action">
+<h3>2. 銘柄を検索して数量を入力する</h3>
+<p>「銘柄を追加…」で検索し、候補を選びます。銘柄名をタップして、株式は保有株数と平均取得単価、投資信託は保有口数と取得単価を入力します。</p>
+<img src="holding.webp" alt="NTTの保有株数と平均取得単価を入力する欄" loading="lazy">
+</div>
+</div>
+<aside>画面の例では、3,000株を平均100円で購入したので、合計取得額は30万円です。同じ銘柄をNISAと特定口座で保有している場合は、口座ごとに登録します。</aside>
+<details><summary>同名の投資信託を選んでしまったら？</summary><p>「保有資産」で該当の投信を開き、「投資信託を選び直す」をタップします。投信協会コード8桁または銘柄名で検索し、運用会社とコードを照合して「変更する」を選びます。保有口数と取得単価は残り、過去の取引や分配金の記録は変更されません。基準価額を比較するときは、基準日もそろえてください。</p></details>
+</section>
+<section class="lesson" id="accounts">
+<div class="chapter-line"><p class="eyebrow">02　資産・負債 ／ データ入力</p><a href="#contents">目次へ ↑</a></div>
+<h2>銀行の残高や住宅ローンを登録する</h2>
+<div class="actions">
+<div class="action">
+<h3>銀行や証券会社の残高を登録</h3>
+<p>「資産・負債」→「資産」→「口座別」を開き、「＋ 追加」をタップします。口座名と残高を入力し、アイコンを選んで「保存」をタップします。残高が変わったら、一覧で口座を開いて更新します。</p>
+<img src="banks.webp" alt="口座別の残高合計と右上の追加ボタン" loading="lazy">
+</div>
+<div class="action">
+<h3>返済中のローンを登録</h3>
+<p>「データ入力」→「負債」→「保有負債」の「＋ 負債を追加」をタップします。「住宅ローン」などの名前と残高を円で入力します。「資産・負債」→「負債」で合計を確認できます。</p>
+<img src="loans.webp" alt="保有負債タブの負債を追加ボタン" loading="lazy">
+</div>
+</div>
+<aside>返済の経過を残すには「データ入力」→「負債」→「負債推移」で「＋ 負債追加」を選び、記録する期間と残高を入力します。「ダッシュボード」→「資産・負債推移」→「負債」で振り返れます。</aside>
+
+</section>
+<section class="lesson" id="balance">
+<div class="chapter-line"><p class="eyebrow">03　ダッシュボード</p><a href="#contents">目次へ ↑</a></div>
+<h2>資産総額を確認し、見たい項目を先頭に置く</h2>
+<div class="actions">
+<div class="action">
+<h3>価格を更新して内訳を見る</h3>
+<p>「資産を更新」をタップして更新日時を確認します。「資産」では、時価総額、前日比、評価損益を確認できます。外出先で金額を隠すときは右上の目のアイコンを押し、もう一度押すと元に戻ります。</p>
+<img src="assets.webp" alt="時価総額、評価損益、内訳と右上の表示切り替え" loading="lazy">
+</div>
+<div class="action">
+<h3>カードとグラフを並べ替える</h3>
+<p>目の左にある調整アイコンをタップ。「資産」「資産・負債推移」「配当」のいずれかを選び、矢印で順番を変え、スイッチで表示を切り替えます。最後に右上の「完了」を押します。</p>
+<img src="custom.webp" alt="カスタマイズ画面の集計対象、並べ替えの矢印、表示スイッチ" loading="lazy">
+</div>
+</div>
+<aside>例えば、配当を中心に確認したいときは「配当」の編集画面で「月別 予想vs実績」を上に移動します。グラフのデータが足りないときは、その項目の説明を確認してください。</aside>
+<div class="explain"><h3>時価総額に何を含めるか</h3>
+<p>カスタマイズ画面の「資産」→「時価総額の集計対象」で選びます。内訳の表示スイッチをオフにしても、合計からは除外されません。</p>
+<dl><dt>銘柄別</dt><dd>個別に登録した保有銘柄と「その他」を集計します。</dd>
+<dt>口座別</dt><dd>「口座別資産」に登録した全口座の残高を集計します。</dd>
+<dt>合算</dt><dd>両方を足します。株式80万円と銀行預金20万円を別々に登録した場合は100万円です。同じ株式80万円を証券口座の残高にも入れると、合計は180万円になります。</dd></dl></div>
+<details><summary>円グラフごとに集計対象が違うのはなぜ？</summary><p>「銘柄別配分」では保有銘柄の偏りを確認できます。「セクター別配分」と「景気影響別配分」は日本の個別株を業種などで分類するため、投資信託や米国株を含む全体の構成とは異なります。</p></details>
+</section>
+<section class="lesson" id="stocks">
+<div class="chapter-line"><p class="eyebrow">04　資産・負債</p><a href="#contents">目次へ ↑</a></div>
+<h2>銘柄を探して、損益を比較する</h2>
+<div class="actions">
+<div class="action">
+<h3>評価額や前日比を比べる</h3>
+<p>「資産」→「銘柄別」を開き、「資産を更新」をタップします。上下矢印のボタンから比較したい条件と順序を選ぶと、次回の株価更新時もその順に並びます。好きな順にするには「手動並び替え」を選びます。</p>
+<img src="stocks.webp" alt="銘柄別の一覧とフィルター・並べ替えのボタン" loading="lazy">
+</div>
+<div class="action">
+<h3>条件を組み合わせて絞る</h3>
+<p>漏斗の形のボタンを押し、「内訳」「評価損益」「資産の種類」を選びます。例えば「NISA（成長投資枠）」と「含み益あり」を選んで「保存して適用」を押します。全件に戻すには「すべて解除」を選び、適用します。</p>
+<img class="form" src="filter.webp" alt="銘柄のフィルターで選べる口座、損益、資産の種類" loading="lazy">
+</div>
+</div>
+<aside>登録した銘柄が見当たらないときは、右上のユーザー名とフィルターの条件を確認し、「口座別」から「銘柄別」に切り替えてみてください。</aside>
+
+</section>
+<section class="lesson" id="watch">
+<div class="chapter-line"><p class="eyebrow">05　資産・負債</p><a href="#contents">目次へ ↑</a></div>
+<h2>購入前の銘柄をウォッチリストで追う</h2>
+<div class="actions single">
+<div class="action">
+<h3>保有銘柄とは別に価格を確認</h3>
+<p>「資産・負債」→「ウォッチリスト」→「＋ 銘柄を追加」をタップします。名前やコードで検索し、候補を選択します。<br><br>価格を更新するには「資産を更新」をタップします。購入後に保有数や取得単価を管理するには、<a href="#add">保有資産にも登録</a>します。</p>
+<img src="watch.webp" alt="ウォッチリストの資産を更新と銘柄を追加のボタン" loading="lazy">
+</div>
+</div>
+
+</section>
+<section class="lesson" id="income">
+<div class="chapter-line"><p class="eyebrow">06　データ入力</p><a href="#contents">目次へ ↑</a></div>
+<h2>配当金や再投資した分配金を記録する</h2>
+<div class="actions">
+<div class="action">
+<h3>1. 「＋ 配当を記録」をタップする</h3>
+<p>「データ入力」で「配当実績」を選びます。右上の「＋ 配当を記録」から入力フォームを開きます。</p>
+<img src="income.webp" alt="配当実績の右上にある「＋ 配当を記録」ボタン" loading="lazy">
+</div>
+<div class="action">
+<h3>2. 税引後の金額を入力する</h3>
+<p>銘柄を選び、「受取」か「再投資」を選択します。配当日・口座・通貨を確認し、税引後の金額を入力して、下にスクロールして「保存」をタップします。</p>
+<img class="form" src="payment.webp" alt="配当の扱い、配当日、口座、通貨と金額の入力フォーム" loading="lazy">
+</div>
+</div>
+<aside>明細の入金額が2,391円なら、配当額には「2391」と入力します。源泉徴収税額は任意の別欄に入力できます。保存後、表示年を受取年に合わせて、受取分と再投資分の合計を確認します。</aside>
+
+</section>
+<section class="lesson" id="forecast">
+<div class="chapter-line"><p class="eyebrow">07　ダッシュボード</p><a href="#contents">目次へ ↑</a></div>
+<h2>配当予想と実際の入金を見比べる</h2>
+<div class="actions single">
+<div class="action">
+<h3>入金月で比べるには「支払月」</h3>
+<p>「ダッシュボード」→「配当」で「年間配当予想」をタップすると、銘柄ごとの内訳を確認できます。<br><br>権利が確定する月で見るなら「確定月」、受け取りの見通しを確認するなら「支払月」を選択します。「月別 予想vs実績」で手取りを比べるときは「税引後」を選びます。</p>
+<img src="forecast.webp" alt="年間配当予想、配当実績、税引前後と確定月・支払月の切り替え" loading="lazy">
+</div>
+</div>
+<aside>税引前・税引後の切り替えは予想に適用されます。実績は入力した税引後の金額です。実績が0円のときは、<a href="#income">配当実績</a>の受取日と表示年を確認してください。</aside>
+<details><summary>配当カレンダーの金額が入金額と違うのはなぜ？</summary><p>カレンダーでは年間配当予想を登録した配当月の数で均等に割ります。年間12,000円で年2回なら各月の目安は6,000円です。中間配当と期末配当の金額が違う場合などは、実際の支払額と差が出ます。</p></details>
+</section>
+<section class="lesson" id="auto">
+<div class="chapter-line"><p class="eyebrow">08　ダッシュボード</p><a href="#contents">目次へ ↑</a></div>
+<h2>アプリを開いた日の評価額を自動で残す</h2>
+<div class="actions single">
+<div class="action">
+<h3>「自動記録を開始」を押す</h3>
+<p>「資産・負債推移」→「資産」→「自動記録」を開きます。開始後は、アプリの起動時や、前回の自動更新から5分以上経ってアプリに戻ったときに記録します。「更新」でも記録できます。<br><br>同じ日は最後の記録が残ります。最初は点で表示され、別の日の記録が増えると線になります。条件の確認や停止は情報アイコンから行います。</p>
+<img src="automatic.webp" alt="自動記録の開始ボタンと記録一覧" loading="lazy">
+</div>
+</div>
+<aside>記録対象は銘柄別の保有銘柄と「その他」です。集計対象を「合算」にしていても口座別残高は含みません。アプリを開かなかった日の履歴は作成されません。</aside>
+<details><summary>自動記録が増えないときは？</summary><p>「記録タイミング・条件」で自動記録がオンか確認します。一度も価格を取得できていない銘柄があると記録を見送ります。前回の値があれば、価格や為替を取得できなかったときはその値を使います。増減には入出金も含まれます。</p></details>
+</section>
+<section class="lesson" id="history">
+<div class="chapter-line"><p class="eyebrow">09　データ入力 ／ ダッシュボード</p><a href="#contents">目次へ ↑</a></div>
+<h2>毎月の口座残高を手動で記録する</h2>
+<div class="actions">
+<div class="action">
+<h3>1. 月末残高を記録する</h3>
+<p>「データ入力」→「資産」→「資産推移」を開きます。初めて登録する口座は「＋ 資産追加」で作成します。口座を選び、「月」→「＋ 月を追加」から対象月の残高を入力します。</p>
+<img src="month.webp" alt="資産推移で口座と月を選んだときの「＋ 月を追加」ボタン" loading="lazy">
+</div>
+<div class="action">
+<h3>2. 手動で記録した月を確認する</h3>
+<p>「ダッシュボード」→「資産・負債推移」で「資産」→「手動記録」→「月」を選びます。翌月も同じ手順で残高を記録すると、前月と比較できます。</p>
+<img src="trend.webp" alt="資産・負債推移で手動記録と月を選択した状態" loading="lazy">
+</div>
+</div>
+<aside>日・月・年の記録は期間を合わせて確認します。月末の残高を入力したら「手動記録」の「月」を選びます。「選択した期間の記録がありません」と出たら、右側の「データ入力」から対象期間と口座を確認してください。</aside>
+
+</section>
+<section class="lesson" id="simulation">
+<div class="chapter-line"><p class="eyebrow">10　シミュレート</p><a href="#contents">目次へ ↑</a></div>
+<h2>目標額までの期間と将来の配当を試算する</h2>
+<div class="actions">
+<div class="action">
+<h3>積立額を変えて到達時期を比べる</h3>
+<p>「資産シミュレート」の「シミュレーション条件」で目標額・元金・毎月積立額・想定年利を入力します。「銘柄別の総資産を使用」をオンにすると、元金に現在の資産を反映できます。毎月積立額だけを変えて「目標達成まで」を比べてみましょう。</p>
+<img src="goal.webp" alt="目標達成までの期間、元金と実際の達成率" loading="lazy">
+</div>
+<div class="action">
+<h3>増配や追加投資を反映する</h3>
+<p>「配当シミュレート」で保有銘柄の年間配当予測を使うか、オフにして税引後の年間配当を入力します。想定増配率、毎年追加する年間配当、予測期間（1〜50年）を設定し、将来の年間配当と月平均を確認します。</p>
+<img src="growth.webp" alt="将来の年間配当、月平均、入力条件の切り替え" loading="lazy">
+</div>
+</div>
+<aside>「毎年追加する年間配当」に入れるのは、追加投資によって増える配当額です。例えば増配率0％で毎年12,000円ずつ増やすと、10年後の年間配当は現在より12万円増えます。月平均は年間配当を12で割った値です。</aside>
+<details><summary>元金を変えても目標の達成率が変わらないのはなぜ？</summary><p>手入力の元金は将来の試算に使います。「実際の資産と目標」の達成率には銘柄別の総資産が使われ、口座別の残高と負債は含みません。試算結果は入力条件に基づく目安です。</p></details>
+</section>
+<section class="lesson" id="users">
+<div class="chapter-line"><p class="eyebrow">11　設定</p><a href="#contents">目次へ ↑</a></div>
+<h2>家族の資産をユーザーごとに分ける</h2>
+<div class="actions">
+<div class="action">
+<h3>ユーザーを追加する</h3>
+<p>「設定」→「ユーザー」→「＋ ユーザーを追加」で名前を登録します。「使用中」が現在のユーザーです。名前を変更する場合は、対象の名前の右にある「…」から「名前を変更」を選びます。</p>
+<img src="premium.webp" alt="設定上部のプレミアムとユーザーを追加するボタン" loading="lazy">
+</div>
+<div class="action">
+<h3>入力前に名前を確認する</h3>
+<p>各画面右上の「本人」などの名前を押し、切り替え先を選択します。切り替える前に入力中の内容を保存してください。メニュー下部の「ユーザーを追加・管理」からも管理画面へ移動できます。</p>
+<img src="profile.webp" alt="画面右上から開いたユーザー切り替えメニュー" loading="lazy">
+</div>
+</div>
+<aside>バックアップは使用中のユーザーごとに作成します。機種変更の前には、ユーザーを切り替えて人数分のファイルを保存してください。</aside>
+<details><summary>広告を非表示にしたい、購入済みの状態を戻したい</summary><p>「設定」上部の「プレミアム」で「広告を非表示にする」を選ぶと購入画面に進みます。買い切りで、この端末の全ユーザーに適用されます。購入済みの場合は、購入時のストアアカウントを確認して「購入を復元」を選びます。資産データの復元は「バックアップ」から行います。</p></details>
+</section>
+<section class="lesson" id="settings">
+<div class="chapter-line"><p class="eyebrow">12　設定</p><a href="#contents">目次へ ↑</a></div>
+<h2>文字の大きさやお知らせを調整する</h2>
+<div class="actions">
+<div class="action">
+<h3>配色と文字サイズを選ぶ</h3>
+<p>「設定」を下にスクロールし、「表示」でダークモードを切り替えます。配色パターンは6色から、文字サイズは「小」「標準」「大」から選べます。変更後にダッシュボードを開き、金額やグラフの読みやすさを確認しましょう。</p>
+<img src="display.webp" alt="ダークモード、6つの配色と3段階の文字サイズ" loading="lazy">
+</div>
+<div class="action">
+<h3>月末や目標達成時に通知を受け取る</h3>
+<p>「通知」で必要なスイッチをオンにします。月末の記録リマインダーは毎月末の20時、目標達成通知は保存した目標の50％・80％・100％に到達したときにアプリで資産を更新すると届きます。通知には資産額を表示しません。</p>
+<img src="notifications.webp" alt="通知のスイッチとホーム画面ウィジェットの案内" loading="lazy">
+</div>
+</div>
+<aside>ホーム画面に表示したいときは、端末のホーム画面を長押しし、ウィジェットの追加画面で「マイ資産管理」を選びます。アプリでデータを更新すると内容が反映されます。</aside>
+<details><summary>月末の通知が届かないときは？</summary><p>端末で通知を許可しているか確認します。全資産口座に当月の月次または日次記録がある場合、月末通知は省略されます。通知は今後12か月分が予約され、アプリを開いたときに更新されます。</p></details>
+<details><summary>画面に説明と同じ機能がないときは？</summary><p>「設定」→「アプリの更新を確認」の「確認」をタップします。不具合の報告は「設定」→「サポート」→「お問い合わせ・要望」から行えます。端末名、アプリのバージョン、操作した順序を添えると状況を伝えやすくなります。</p></details>
+</section>
+<section class="lesson" id="backup">
+<div class="chapter-line"><p class="eyebrow">13　設定</p><a href="#contents">目次へ ↑</a></div>
+<h2>データを保存して新しい端末に移す</h2>
+<aside class="warning"><strong>復元すると、使用中のユーザーのデータが上書きされます。</strong> 右上の名前で復元先を確認し、現在のデータも別のファイルに保存しておきましょう。</aside>
+<div class="actions single">
+<div class="action">
+<h3>1. 元の端末で保存する</h3>
+<p>「設定」→「バックアップ」→「データをエクスポート」の「保存」を押します。JSONまたはCSVを選択し、共有画面から新しい端末でも開ける場所に保存します。ファイル名と保存先を確認してください。<br><br><strong>2. 新しい端末で復元する</strong><br>対象ユーザーを選び、「データをインポート」の「復元」を押します。保存時と同じ形式を選び、上書きの確認後に「復元」を押して、保存したファイルを選びます。完了したら保有銘柄や配当実績を照合します。</p>
+<img src="backup.webp" alt="バックアップ欄の保存と復元のボタン、その下のデータ管理欄" loading="lazy">
+</div>
+</div>
+<aside>機種変更にはアプリのデータをそのまま保存できるJSONが便利です。表計算ソフトで明細を確認したい場合はCSVを選べます。復元用には編集前のファイルを残してください。</aside>
+<details><summary>「データ管理」の一括削除は必要ですか？</summary><p>復元の前に削除する必要はありません。とくに「資産推移の一括削除」では推移用の口座データも消えます。新しい端末で内容を確認するまで、元の端末のデータとバックアップを残してください。</p></details>
+</section>
+<a class="text-link" style="margin-bottom:32px" href="#contents">目次に戻る ↑</a>
+</div></main>
+<footer><div class="container narrow footer-inner"><a href="../../#shisan">マイ資産管理の紹介に戻る</a><a href="../../myshisankanri-support/">よくある質問・お問い合わせ</a></div></footer>
+</body></html>

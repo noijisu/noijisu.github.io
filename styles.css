@@ -47,3 +47,22 @@ footer .footer-group a:hover{color:var(--accent);text-decoration:underline}
   footer .footer-group a{font-size:10px}
   .footer-bottom{margin-top:24px}
 }
+
+.download-guide {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-top:20px;
+  padding:0 16px;
+  min-height:44px;
+  border-radius:8px;
+  color:var(--mint);
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+}
+.download-guide:hover,.download-guide:focus-visible {
+  color:white;
+  background:#ffffff12;
+}
+.download-guide span {margin-left:5px;font-size:18px}
