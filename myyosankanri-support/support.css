@@ -1,0 +1,61 @@
+.help-page {
+  padding-block: clamp(32px, 7vw, 72px);
+}
+
+.help-page h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.3;
+}
+
+.help-lead {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.help-date {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.help-header nav {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+}
+
+.help-header [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.help-card {
+  margin-top: 24px;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.help-card h2 {
+  font-size: 1.2rem;
+}
+
+.help-card p {
+  margin-top: 10px;
+}
+
+.help-card a {
+  color: #17625d;
+  font-weight: 600;
+}
+
+.help-card details {
+  margin-top: 12px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.help-card summary {
+  cursor: pointer;
+  font-weight: 600;
+}
