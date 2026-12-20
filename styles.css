@@ -66,3 +66,23 @@ footer .footer-group a:hover{color:var(--accent);text-decoration:underline}
   background:#ffffff12;
 }
 .download-guide span {margin-left:5px;font-size:18px}
+
+.yosan .overview-screen {
+  background: linear-gradient(145deg, #e2eef8, #cae4e4);
+}
+
+@media (700px < width < 940px) {
+  .app-switch a {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-switch {
+    flex-wrap: wrap;
+  }
+
+  .app-switch a {
+    flex-basis: calc(50% - 9px);
+  }
+}
