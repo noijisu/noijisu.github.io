@@ -6,23 +6,35 @@
     },
     {
       "path": "images/apps/shisan-1.webp",
-      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ab/af/98/abaf987d-ea8b-ecd7-eae1-608c91ed4f21/01-assets.png/600x1334bb.webp"
+      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8d/5c/75/8d5c7537-ddf7-0e09-6ec8-4f17f8620fc3/01-overview.png/600x1334bb.webp"
     },
     {
       "path": "images/apps/shisan-2.webp",
-      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/88/6f/45/886f45f7-aff2-597e-8861-474d356c0178/02-allocation.png/600x1334bb.webp"
+      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/19/81/b0/1981b08a-5fd3-4778-3412-9de655c5a4b1/02-dividends.png/600x1334bb.webp"
     },
     {
       "path": "images/apps/shisan-3.webp",
-      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/76/ce/cf/76cecf50-0d85-ce52-27d9-a66be1ddc955/03-dividends.png/600x1334bb.webp"
+      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/25/33/7c/25337c0a-7b89-3884-6688-398a94cba2eb/03-history.png/600x1334bb.webp"
     },
     {
       "path": "images/apps/shisan-4.webp",
-      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a2/58/76/a25876f8-9e0f-0c56-3c47-7d3b9908450a/04-history.png/600x1334bb.webp"
+      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/50/a1/24/50a124a8-d673-bffe-6281-ee7b3530ebb6/04-accounts.png/600x1334bb.webp"
     },
     {
       "path": "images/apps/shisan-5.webp",
-      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/50/bd/a6/50bda64e-deaa-d639-ddb2-a86466f5066d/05-input.png/600x1334bb.webp"
+      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e8/7f/bd/e87fbdf3-a6f0-87f9-5052-fbc3f4c5fa22/05-profiles.png/600x1334bb.webp"
+    },
+    {
+      "path": "images/apps/shisan-6.webp",
+      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/67/95/d1/6795d133-0c99-3b99-ef8e-0a23f615a4ef/06-holdings.png/600x1334bb.webp"
+    },
+    {
+      "path": "images/apps/shisan-7.webp",
+      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2e/24/43/2e244302-0e82-90ab-666d-3259ba4bdb1f/07-simulation.png/600x1334bb.webp"
+    },
+    {
+      "path": "images/apps/shisan-8.webp",
+      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c1/f2/3a/c1f23af0-e195-51a6-8e64-8a9fb13daedf/08-theme.png/600x1334bb.webp"
     }
   ],
   "yutai": [
@@ -31,16 +43,58 @@
       "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b7/aa/84/b7aa846e-e15f-e821-c94c-8a667e782de5/Placeholder.mill/200x200Icon.ApSiOS01-75.webp"
     },
     {
-      "path": "images/apps/yutai-1.webp",
-      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cb/de/4f/cbde4f4d-343f-a6cf-6137-2dc1658aae52/01-holdings.png/600x1334bb.webp"
+      "path": "images/apps/yutai-01-dashboard.webp",
+      "source": "マイ優待管理 ストア画像 1.1.0/iPhone/01-dashboard.png"
     },
     {
-      "path": "images/apps/yutai-2.webp",
-      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/66/cc/64/66cc6404-af9b-5349-eba2-4f44ad7b88dd/02-benefits.png/600x1334bb.webp"
+      "path": "images/apps/yutai-02-search.webp",
+      "source": "マイ優待管理 ストア画像 1.1.0/iPhone/02-search.png"
     },
     {
-      "path": "images/apps/yutai-3.webp",
-      "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ab/ec/00/abec00de-45b5-9f27-6073-ccf382061970/03-calendar.png/600x1334bb.webp"
+      "path": "images/apps/yutai-03-benefits.webp",
+      "source": "マイ優待管理 ストア画像 1.1.0/iPhone/03-benefits.png"
+    },
+    {
+      "path": "images/apps/yutai-04-holdings.webp",
+      "source": "マイ優待管理 ストア画像 1.1.0/iPhone/04-holdings.png"
+    },
+    {
+      "path": "images/apps/yutai-05-appearance.webp",
+      "source": "マイ優待管理 ストア画像 1.1.0/iPhone/05-appearance.png"
+    }
+  ],
+  "yosan": [
+    {
+      "path": "images/apps/yosan/01-overview.webp",
+      "source": "MyYosanKanri/store-assets/ios/1.0.0/app-store/iphone-01-overview.jpg"
+    },
+    {
+      "path": "images/apps/yosan/02-fixed-costs.webp",
+      "source": "MyYosanKanri/store-assets/ios/1.0.0/app-store/iphone-02-fixed-costs.jpg"
+    },
+    {
+      "path": "images/apps/yosan/03-calendar.webp",
+      "source": "MyYosanKanri/store-assets/ios/1.0.0/app-store/iphone-03-calendar.jpg"
+    },
+    {
+      "path": "images/apps/yosan/04-analysis.webp",
+      "source": "MyYosanKanri/store-assets/ios/1.0.0/app-store/iphone-04-analysis.jpg"
+    },
+    {
+      "path": "images/apps/yosan/05-record.webp",
+      "source": "MyYosanKanri/store-assets/ios/1.0.0/app-store/iphone-05-record.jpg"
+    },
+    {
+      "path": "images/apps/yosan/06-expenses.webp",
+      "source": "MyYosanKanri/store-assets/ios/1.0.0/app-store/iphone-06-expenses.jpg"
+    },
+    {
+      "path": "images/apps/yosan/07-categories.webp",
+      "source": "MyYosanKanri/store-assets/ios/1.0.0/app-store/iphone-07-categories.jpg"
+    },
+    {
+      "path": "images/apps/yosan/08-theme.webp",
+      "source": "MyYosanKanri/store-assets/ios/1.0.0/app-store/iphone-08-theme.jpg"
     }
   ]
 }
