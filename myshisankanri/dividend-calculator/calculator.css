@@ -1,0 +1,124 @@
+.calculator {
+  display: grid;
+  gap: 20px;
+  margin-block: 32px 56px;
+}
+
+.calculator-panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(16px, 4vw, 32px);
+}
+
+.calculator-panel h2 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.calculator-fields,
+.calculator-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.calculator-fields label {
+  font-weight: 650;
+}
+
+.calculator-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.calculator-input input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.calculator-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.calculator-submit {
+  margin-top: 16px;
+  border: 0;
+  cursor: pointer;
+}
+
+.calculator-summary p {
+  padding: 12px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+
+.calculator-summary strong {
+  display: block;
+  font-size: clamp(1.125rem, 4vw, 1.75rem);
+  overflow-wrap: anywhere;
+}
+
+.calculator table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.calculator caption {
+  margin-top: 16px;
+  text-align: left;
+  font-weight: 650;
+}
+
+.calculator th,
+.calculator td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.calculator th:first-child {
+  width: 24%;
+  text-align: left;
+}
+
+.calculator-app {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--soft);
+}
+
+.calculator-app img {
+  border-radius: 12px;
+}
+
+.calculator-app .store-links {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+  .calculator {
+    width: calc(100% - 28px);
+  }
+
+  .calculator-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .calculator-app {
+    flex-direction: column;
+  }
+}

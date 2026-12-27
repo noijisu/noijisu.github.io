@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配当金シミュレーション｜月平均・5年後の年間配当を計算</title>
+<meta name="description" content="現在の年間配当金と想定増配率を入力すると、配当の月平均と5年後までの年間配当金を無料で試算できます。">
+<link rel="canonical" href="https://balwrk.com/myshisankanri/dividend-calculator/">
+<link rel="icon" href="/images/balance-works.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="calculator.css">
+<script src="calculator.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link">本文へ</a>
+<header><div class="container header-inner"><a href="/" class="brand"><img src="/images/balance-works.svg" alt="" width="32" height="32">Balance Works</a><nav><a href="/#download">アプリ一覧</a></nav></div></header>
+<main id="main">
+  <section class="intro"><div class="container narrow">
+    <h1>配当金シミュレーション</h1>
+    <p class="intro-copy">いまの年間配当は月平均いくら？ 増配・減配を見込んだ5年後の配当まで無料で試算できます。</p>
+  </div></section>
+  <div class="container narrow calculator">
+    <section class="calculator-panel" aria-labelledby="inputs-heading">
+      <h2 id="inputs-heading">試算条件</h2>
+      <form id="dividend-form">
+        <div class="calculator-fields">
+          <label>現在の年間配当金
+            <span class="calculator-input"><input id="dividend" type="number" inputmode="numeric" min="0" step="1" value="120000" required><span aria-hidden="true">円</span></span>
+          </label>
+          <label>想定増配率（年率）
+            <span class="calculator-input"><input id="growth" type="number" inputmode="decimal" min="-100" max="100" step="0.1" value="3" required><span aria-hidden="true">%</span></span>
+          </label>
+        </div>
+        <p class="calculator-note">税引後で試算する場合は、税引後の年間配当金を入力してください。減配を見込む場合はマイナスの増配率を入力できます。</p>
+        <button class="store-button calculator-submit" type="submit">計算する</button>
+      </form>
+      <noscript><p>試算にはJavaScriptを有効にしてください。</p></noscript>
+    </section>
+    <section class="calculator-panel" id="results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">試算結果</h2>
+      <div class="calculator-summary" role="status">
+        <p>現在の月平均<strong id="current-monthly"></strong></p>
+        <p>5年後の年間配当<strong id="future-annual"></strong></p>
+      </div>
+      <table>
+        <caption>5年後までの年間配当と月平均</caption>
+        <thead><tr><th scope="col">時点</th><th scope="col">年間配当</th><th scope="col">月平均</th></tr></thead>
+        <tbody id="projection"></tbody>
+      </table>
+      <p class="calculator-note">年間配当は前年の金額に増配率を反映して試算しています。月平均は年間配当を12で割った金額です。追加購入・再投資・税率の変動は計算に含めていません。</p>
+    </section>
+    <section class="calculator-panel calculator-app" aria-labelledby="app-heading">
+      <img src="/images/apps/shisan-icon.webp" alt="" width="56" height="56">
+      <div>
+        <h2 id="app-heading">保有銘柄の配当予定をカレンダーで見る</h2>
+        <p>マイ資産管理なら、日本株・米国株の配当予測を月ごとに確認し、受け取った配当も記録できます。</p>
+        <div class="store-links">
+          <a class="store-button" href="https://apps.apple.com/jp/app/id6760156378">App Store</a>
+          <a class="store-button outline" href="https://play.google.com/store/apps/details?id=com.myshisankanri.app">Google Play</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
