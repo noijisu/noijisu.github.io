@@ -1,0 +1,110 @@
+.calendar-hero {
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(28px, 6vw, 72px);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 80px);
+}
+
+.calendar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-weight: 650;
+}
+
+.calendar-brand img {
+  border-radius: 10px;
+}
+
+.calendar-hero h1 {
+  font-size: clamp(36px, 7vw, 72px);
+  line-height: 1.2;
+}
+
+.calendar-lead {
+  max-width: 32ch;
+  margin: 20px 0;
+}
+
+.calendar-hero .store-links {
+  flex-wrap: wrap;
+}
+
+.calendar-preview {
+  width: min(100%, 360px);
+  margin-inline: auto;
+}
+
+.calendar-preview img {
+  border-radius: 18px;
+  width: 100%;
+  height: auto;
+}
+
+.calendar-preview figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: .8rem;
+  text-align: center;
+}
+
+.calendar-content {
+  padding-block: 40px 64px;
+}
+
+.calendar-content h2 {
+  font-size: clamp(20px, 4vw, 28px);
+  margin-bottom: 12px;
+}
+
+.calendar-example {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 36px;
+}
+
+.calendar-example div {
+  background: var(--soft);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.calendar-example dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.calendar-content ol {
+  padding-left: 1.35em;
+}
+
+.calendar-content details {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.calendar-content details p,
+.calendar-related {
+  margin-top: 12px;
+}
+
+.calendar-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+@media (max-width: 680px) {
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://balwrk.com/sitemap.xml
