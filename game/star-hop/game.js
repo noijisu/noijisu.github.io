@@ -1,4 +1,14 @@
 const $=id=>document.getElementById(id), c=document.querySelector('canvas').getContext('2d')
+let W,H,topCrop
+function resize(){
+ const canvas=c.canvas,ratio=canvas.clientWidth/canvas.clientHeight
+ H=Math.round(Math.max(232,Math.min(270,480/ratio)))
+ W=Math.round(H*ratio)
+ topCrop=Math.round((270-H)*.46)
+ canvas.width=W;canvas.height=H
+}
+new ResizeObserver(resize).observe(c.canvas)
+resize()
 const ink='#242344',white='#fffdf1', gold='#ffdb37', pi=Math.PI
 function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
 function ball(x,y,r,color){
@@ -66,26 +76,26 @@ function mill(x,y,s){
 function sky(){
  let g=c.createLinearGradient(0,0,0,220)
  g.addColorStop(0,['#288cef','#a959ac','#302472'][level]);g.addColorStop(.64,['#77e6fa','#ffa487','#608fec'][level]);g.addColorStop(1,['#fffcca','#fff0ac','#ffb4b5'][level])
- c.fillStyle=g;c.fillRect(0,0,480,270)
+ c.fillStyle=g;c.fillRect(0,0,W,270)
  for(let i=0;i<22;i++){
- let x=(i*173-t*3-cam*.09)%600;if(x< -80)x+=600
+ let x=(i*173-t*3-cam*.09)%(W+120);if(x< -80)x+=W+120
  if(i%3===0)cloud(x,42+i*37%112,1)
  else{let y=17+i*51%138;box(x,y,11,1,white);box(x+13,y,3,1,white)}
  }
  for(let k=0;k<2;k++){
  let d=cam*(.14+k*.13)
- for(let i=Math.floor(d/72)-1;i<9+Math.floor(d/72);i++){
+ for(let i=Math.floor(d/72)-1;i<W/72+3+Math.floor(d/72);i++){
  let x=i*72-d,y=161+k*27+Math.round(21*Math.sin(i*17+k))
  let color=k?'#44b6bd':'#76d5de'
  ball(x,y,43,color);box(x-43,y,87,110,color)
  for(let j=0;j<4;j++)box(x-27+j*6,y-26-j%3*3,3,12+j*4,k?'#69d2cb':'#9ae4e0')
  }}
- for(let i=-1;i<5;i++){
+ for(let i=-1;i<W/193+2;i++){
  let x=i*193-(cam*.42%193)+42,y=159+(i+1)%2*33
  mill(x,y-32,1)
  ball(x,y+42,48,'#47b491');ball(x-8,y+34,41,'#92dc77')
  }
- for(let i=0;i<12;i++)cloud(i*55-cam*.5%55-25,229+Math.round(8*Math.sin(i)),1)
+ for(let i=0;i<W/55+3;i++)cloud(i*55-cam*.5%55-25,229+Math.round(8*Math.sin(i)),1)
 }
 function tree(x,y){
  box(x-6,y-48,13,48,'#723b48');box(x-4,y-46,5,44,'#ce7856')
@@ -116,14 +126,39 @@ function land(x,y,w,thin=false){
 let mode='title',p,grounds,stars,enemies,checkpoint,end,hp,score,total,bank,particles=[],buffer=0
 const touch=navigator.maxTouchPoints>0,keys=new Set(),pointers=new Map()
 const held=k=>keys.has(k)||[...pointers.values()].includes(k)
-let ac,enabled=true
+let ac,master,enabled=true
+const music=document.querySelector('audio')
+function unlock(){
+ try{
+  if(navigator.audioSession)navigator.audioSession.type='playback'
+  const Context=window.AudioContext||window.webkitAudioContext
+  if(!ac&&Context){
+   ac=new Context()
+   master=ac.createGain()
+   master.connect(ac.destination)
+  }
+  if(ac){
+   master.gain.value=enabled?1:0
+   if(ac.state!=='running')ac.resume().catch(()=>{})
+  }
+ }catch{}
+}
+function syncMusic(){
+ if(enabled&&mode==='play'&&!document.hidden)music.play().catch(()=>{})
+ else music.pause()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+document.addEventListener('pointerdown',()=>{
+ if(enabled&&mode==='play'&&(music.paused||ac?.state!=='running')){unlock();syncMusic()}
+})
 function beep(hz,d=.09,delay=0){
  if(!enabled||!ac)return
  let o=ac.createOscillator(),v=ac.createGain(),start=ac.currentTime+delay
- o.type='square';o.frequency.value=hz;v.gain.setValueAtTime(.035,start);v.gain.exponentialRampToValueAtTime(.0001,start+d)
- o.connect(v).connect(ac.destination);o.start(start);o.stop(start+d)
+ o.type='square';o.frequency.value=hz;v.gain.setValueAtTime(.14,start);v.gain.exponentialRampToValueAtTime(.0001,start+d)
+ o.connect(v).connect(master);o.start(start);o.stop(start+d)
 }
 function ui(){
+ syncMusic()
  let play=mode==='play'
  $('menu').hidden=play;$('pause').hidden=!play;$('pad').hidden=!play||!touch;$('stats').hidden=mode==='title'
  $('go').textContent='▶　'+({title:'スタート',pause:'つづける',lost:'リトライ',clear:'次の島へ',win:'もう一度'})[mode]
@@ -160,7 +195,7 @@ function course(){
 let marker
 function start(){
  if(mode==='play')return
- ac??=new AudioContext();ac.resume()
+ unlock()
  if(mode==='title'||mode==='win'){level=0;bank=0}
  if(mode==='clear'){level++;bank=score}
  if(mode!=='pause')course()
@@ -171,7 +206,7 @@ $('go').onclick=start;$('pause').onclick=pause
 $('sound').onclick=()=>{
  enabled=!enabled
  $('wave').setAttribute('d',enabled?'M15 8q4 4 0 8M18 5q7 7 0 14':'M15 9l7 7m0-7-7 7')
- ac??=new AudioContext();beep(600);$('sound').blur()
+ unlock();syncMusic();beep(600);$('sound').blur()
 }
 window.onblur=pause
 const mapping={ArrowRight:'right',KeyD:'right',KeyA:'left',ArrowLeft:'left',Space:'jump',ArrowUp:'jump',KeyW:'jump',ShiftLeft:'dash',ShiftRight:'dash'}
@@ -208,7 +243,7 @@ function update(dt){
  p.y+=p.vy*dt
  for(let [x,y,w] of grounds)if(p.x>x-5&&p.x<x+w+5&&old<=y&&p.y>=y){p.y=y;p.vy=0;p.grace=.1}
  if(p.y>292){hurt(true);return}
- cam=Math.min(end-345,Math.max(0,p.x-146))
+ cam=Math.min(end-W+135,Math.max(0,p.x-Math.min(146,W*.31)))
  if(!checkpoint&&p.x>=marker&&p.y<=186){checkpoint=marker;hp=3;burst(marker,150);beep(660);beep(990,.18,.12)}
  for(let e of enemies){
  e.x+=e.v*dt
@@ -227,22 +262,25 @@ function update(dt){
  if(p.x>=end){mode=level===2?'win':'clear';ui();[523,659,784,1047].forEach((f,i)=>beep(f,.3,i*.12))}
 }
 function draw(){
+ c.setTransform(1,0,0,1,0,-topCrop)
+ const offset=Math.round((W-480)/2)
  sky()
  if(mode==='title'){
+ c.translate(offset,0)
  tree(9,217);tree(462,195)
- land(-4,217,186);land(258,219,113);land(391,195,103)
+ land(-4-Math.max(0,offset),217,186+Math.max(0,offset));land(258,219,113);land(391,195,103+Math.max(0,offset))
  bunny(112,217,2,1,Math.sin(t*3)>0)
  sprite(foe,304,195+Math.round(Math.sin(t*4)),2)
  for(let i=0;i<3;i++)sprite(star,166+39*i,195-(i===1?5:0)+Math.sin(t*3+i)*3,2)
- logo()
+ c.save();c.translate(240,92);c.scale(Math.min(1,W/432),Math.min(1,W/432));c.translate(-240,-92);logo();c.restore()
  for(let [x,y] of [[37,83],[426,42],[412,112],[72,119]]){
  box(x-5,y,11,2,white);box(x-1,y-5,3,12,white);box(x-2,y-2,5,5,gold)
  }
  return
  }
- c.save();c.translate(-Math.round(cam),0)
+ c.save();c.translate(-Math.round(cam),Math.max(0,Math.round(topCrop+42-p.y)))
  for(let [x,y,w,thin] of grounds){
- if(x>cam+485||x+w<cam-5)continue
+ if(x>cam+W+5||x+w<cam-5)continue
  if(!thin&&w>=180)tree(x+20,y)
  land(x,y,w,thin)
  }
@@ -259,9 +297,9 @@ function draw(){
  c.restore()
  $('stats').textContent='島 '+(level+1)+'/3　'+'♥'.repeat(hp)+'　★ '+score
  if(mode!=='play'){
- box(0,0,480,270,'#19204477')
- label(({pause:'ひとやすみ',lost:'もう一度挑戦！',clear:'島をクリア！',win:'全コースクリア！'})[mode],240,95,24)
- label('★ '+(mode==='win'?score:score-bank)+' / '+(mode==='win'?total*3:total),240,117,14)
+ box(0,0,W,270,'#19204477')
+ label(({pause:'ひとやすみ',lost:'もう一度挑戦！',clear:'島をクリア！',win:'全コースクリア！'})[mode],W/2,95,24)
+ label('★ '+(mode==='win'?score:score-bank)+' / '+(mode==='win'?total*3:total),W/2,117,14)
  }
 }
 let last=performance.now()
