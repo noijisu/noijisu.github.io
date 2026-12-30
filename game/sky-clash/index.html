@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="ja">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080c21">
 <title>SKY CLASH | 天空決戦</title>
 <link rel="icon" href="data:,">
 <style>
 @font-face{font-family:Anton;src:url(anton.woff2)}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:#080c21;color:white;overflow:hidden;font:800 3.7vmin system-ui,sans-serif}
-main{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;--u:min(1dvh,.54vw)}
-@media(orientation:portrait){main{width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%);--u:min(1vw,.54dvh)}}
+main{position:fixed;top:0;left:0;transform-origin:0 0;transform:var(--fit,scale(1));width:100vw;height:100dvh;overflow:hidden;--u:min(1dvh,.54vw)}
+@media(orientation:portrait){main{width:100dvh;height:100vw;transform-origin:0 0;transform:var(--fit,scale(1)) rotate(90deg) translateY(-100%);--u:min(1vw,.54dvh)}}
 canvas,#menu,#overlay{position:absolute;inset:0;width:100%;height:100%}
 #menu{background:linear-gradient(0deg,#06061e99,transparent 45%),url(duel.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3)}
 [hidden]{display:none!important}
@@ -62,5 +63,5 @@ h2{font:italic 11vmin Anton,system-ui;margin:0;color:#ffe235;text-shadow:0 1vmin
 <button id="sound" class="nav">♪ ON</button>
 </main>
 <audio src="battle.mp3" preload="auto" loop></audio>
-<script src="fight.js"></script>
+<script src="fight.js?v=3"></script>
 </html>

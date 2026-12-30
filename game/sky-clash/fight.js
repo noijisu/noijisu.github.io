@@ -52,13 +52,45 @@ function hit(big){
 }
 let phase='menu',solo=false,F=[],clock,ready,freeze=0,shake=0,particles=[],balls=[],now=0,wait=0,thought=0
 let W=1000,H=500,clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+const stage=document.querySelector('main'),viewport=window.visualViewport
+// Suppress native gestures without cancelling the pointer streams used by both pads.
+function blockGesture(e){
+ if(e.cancelable)e.preventDefault()
+}
+const activeListener={capture:true,passive:false}
+for(const type of ['gesturestart','gesturechange','gestureend','dblclick']){
+ document.addEventListener(type,blockGesture,activeListener)
+}
+document.addEventListener('touchstart',e=>{
+ if(e.touches.length>1||(phase==='fight'&&!e.target.closest('#pause')))blockGesture(e)
+},activeListener)
+document.addEventListener('touchmove',blockGesture,activeListener)
+document.addEventListener('wheel',e=>{if(e.ctrlKey)blockGesture(e)},activeListener)
+
+// If the browser zooms anyway, align the game to the visible area, keeping
+// the canvas and both touch pads in the same coordinate system.
+function fitViewport(){
+ if(!viewport)return
+ const {scale,offsetLeft,offsetTop}=viewport
+ if(scale>0 && (scale!==1||offsetLeft||offsetTop)){
+  stage.style.setProperty('--fit','translate('+offsetLeft+'px,'+offsetTop+'px) scale('+(1/scale)+')')
+ }else stage.style.removeProperty('--fit')
+}
+viewport?.addEventListener('resize',fitViewport)
+viewport?.addEventListener('scroll',fitViewport)
+addEventListener('pageshow',fitViewport)
 function resize(){
+ fitViewport()
+ if(!cv.clientWidth||!cv.clientHeight)return
  const r=Math.min(devicePixelRatio,2)
+ const oldW=W
  W=500*cv.clientWidth/cv.clientHeight
+ if(oldW!==W)for(const obj of [...F,...particles,...balls])obj.x*=W/oldW
  cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r
  ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0)
 }
 resize();addEventListener('resize',resize)
+if(window.ResizeObserver)new ResizeObserver(resize).observe(cv)
 const inputs=[],images=['arena.jpg','kai.webp','rin.webp'].map(src=>{let i=new Image;i.src=src;return i})
 Promise.all(images.map(i=>i.decode())).then(()=>{
  $('two').disabled=$('one').disabled=false
@@ -128,7 +160,7 @@ function overlay(type,title,desc,ok){
  mode(type);document.querySelector('h2').textContent=title;$('details').textContent=desc;$('ok').textContent=ok;$('home').hidden=type==='help'
 }
 $('help').onclick=()=>overlay('help','HOW TO PLAY','スマホを横に持ち、左が1P、右が2P。60秒一本勝負！\n丸いパッドで移動。上で飛行、離すと着地。\n打撃は長押しで連続技。気弾で遠距離攻撃。\n防御でダメージを軽減。ゲージ満タンで必殺技！','戻る')
-$('ok').onclick=()=>{unlock();if(phase==='paused')mode('fight');else if(phase==='result')start(solo);else mode('menu')}
+$('ok').onclick=()=>{unlock();if(phase==='paused'){resize();mode('fight')}else if(phase==='result')start(solo);else mode('menu')}
 $('home').onclick=()=>mode('menu')
 function pause(){if(phase==='fight')overlay('paused','PAUSE','上にスライドで飛行　／　打撃長押しで連続攻撃','再開')}
 $('pause').onclick=pause
