@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080c21">
+<title>SKY CLASH | 天空決戦</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2)}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{margin:0;background:#080c21;color:white;overflow:hidden;font:800 3.7vmin system-ui,sans-serif}
+main{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;--u:min(1dvh,.54vw)}
+@media(orientation:portrait){main{width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%);--u:min(1vw,.54dvh)}}
+canvas,#menu,#overlay{position:absolute;inset:0;width:100%;height:100%}
+#menu{background:linear-gradient(0deg,#06061e99,transparent 45%),url(duel.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3)}
+[hidden]{display:none!important}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;border:none;display:flex;align-items:center;justify-content:center}
+button:active,a:active,.held{filter:brightness(1.5);scale:.94}
+h1{font:calc(20 * var(--u))/.99 Anton;transform:skew(-12deg) rotate(-6deg);margin:0 0 calc(3 * var(--u));text-align:center;filter:drop-shadow(0 1.4vmin #080a20)}
+h1 span{display:block;background:linear-gradient(#fff 27%,#95edff 55%,#24a7ff 56%,#aaeaff);background-clip:text;color:transparent;-webkit-text-stroke:calc(2.2 * var(--u)) #090920;paint-order:stroke fill}
+h1 span+span{font-size:1.17em;background-image:linear-gradient(#fffccc,#ffdf28 51%,#ff9321 52%,#f52f20)}
+h1 small{font:900 calc(4.6 * var(--u)) system-ui;letter-spacing:.48em;padding-left:.48em;background:#090920;display:block;margin:auto;width:fit-content}
+.choice{background:linear-gradient(#fff36a,#ffae11);border:.8vmin solid #0e1023;color:#10132b;width:calc(64 * var(--u));height:calc(13 * var(--u));font-size:calc(5 * var(--u));font-weight:1000;box-shadow:0 1vmin #080b1c,inset 0 .6vmin #fff9;border-radius:2.4vmin;transform:skew(-7deg)}
+.secondary{background:linear-gradient(#38446c,#131931);color:#fff;font-size:calc(4 * var(--u));height:calc(10.5 * var(--u))}
+.nav{position:absolute;top:4%;background:#0a102be8;border:.4vmin solid #ffffff70;border-radius:2vmin;padding:0 3vmin;font-size:3.5vmin;height:10vmin}
+#back{left:3%}#sound{right:3%}#help{right:3%;bottom:5%;top:auto}
+#pause{left:50%;translate:-50%;top:16%;height:8vmin;font:bold 3.5vmin sans-serif}
+#overlay{background:#060a22ad;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3vmin;text-align:center}
+h2{font:italic 11vmin Anton,system-ui;margin:0;color:#ffe235;text-shadow:0 1vmin #151328}
+#details{white-space:pre-line;line-height:1.8;font-size:3.9vmin}
+.pad{position:absolute;bottom:3%;width:45%;height:30%;pointer-events:none;--color:#49eaff;left:3%}
+.pad.right{left:auto;right:3%;--color:#ff9639;transform:scaleX(-1)}
+.pad button{position:absolute;pointer-events:auto;border-radius:50%;background:radial-gradient(at 45% 20%,#32436aef,#06091edb);border:.7vmin solid var(--color);color:white;width:calc(14 * var(--u));aspect-ratio:1;box-shadow:0 .7vmin #07122d99,inset 0 0 0 .65vmin #080c24a8;font-size:calc(4 * var(--u));padding:0;text-shadow:0 .45vmin #101125}
+.right button span{transform:scaleX(-1)}
+.pad .stick{bottom:1%;left:1%;width:calc(28 * var(--u));background:#0713339c;border:.5vmin solid #fff9;box-shadow:inset 0 0 3vmin #061328}
+.stick:before{content:"◀　　 ▶";font-size:3.1vmin;white-space:pre;position:absolute}
+.stick:after{content:"▲\A\A\A\A▼";white-space:pre;position:absolute;line-height:5vmin;font-size:3vmin}
+.stick i{width:47%;height:47%;background:radial-gradient(at 45% 25%,white,var(--color) 48%,#0d245b);border-radius:50%;z-index:1;box-shadow:0 .8vmin 2vmin #0008}
+.pad .punch{left:45%;bottom:0;background:linear-gradient(#066fff,#0048ba)}
+.right .punch{background:linear-gradient(#ff6a15,#c22606)}
+.pad .shot{left:45%;bottom:52%}
+.pad .guard{left:67%;bottom:0}
+.pad .super{left:67%;bottom:52%;opacity:.65}
+.pad .ready{background:linear-gradient(#ffd233,#fb370b);border-color:white;opacity:1;box-shadow:0 0 4vmin gold}
+.solo .pad{width:94%}.solo .punch,.solo .shot{left:auto;right:2%}.solo .guard,.solo .super{left:auto;right:calc(18 * var(--u))}
+</style>
+<main>
+<canvas></canvas>
+<div id="pads" hidden></div>
+<button id="pause" class="nav" hidden aria-label="一時停止">Ⅱ</button>
+<div id="menu">
+<h1><span>SKY</span><span>CLASH</span><small>天空決戦</small></h1>
+<button class="choice" id="two" disabled>読み込み中…</button>
+<button class="choice secondary" id="one" disabled>1人で遊ぶ　VS CPU</button>
+<a id="back" class="nav" href="../">‹ 一覧</a>
+<button id="help" class="nav">遊び方</button>
+</div>
+<div id="overlay" hidden><h2></h2><div id="details"></div>
+<button id="ok" class="choice">再開</button>
+<button id="home" class="choice secondary">タイトルに戻る</button>
+</div>
+<button id="sound" class="nav">♪ ON</button>
+</main>
+<audio src="battle.mp3" preload="auto" loop></audio>
+<script src="fight.js"></script>
+</html>
