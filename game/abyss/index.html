@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#041628"><title>深海のニセモノ | Balance Works Games</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<canvas></canvas>
+<header><a href="../">‹ 一覧</a><div class="spacer"></div><button id="sound">♪ ON</button><button id="help" aria-label="遊び方">？</button></header>
+<section id="title">
+<div class="eyebrow">ABYSS　/　DEEP SEA FILES</div>
+<h1>深海の<span>ニセモノ</span></h1>
+<div class="tag">隊員５人に潜む擬態生物を探せ。</div>
+</section>
+<section id="status" hidden><div class="eyebrow">ABYSS　/　<span id="case"></span></div><div class="row"><b id="oxy"></b><div id="level"></div><small id="done"></small></div></section>
+<div id="sea"><svg id="pipes" viewBox="0 0 360 380" preserveAspectRatio="none"><path id="route" d="M180 62 L307 171 L259 318 H101 L53 171 Z M180 62 V195 L307 171 M180 195 L259 318 M180 195 L101 318 M180 195 L53 171" stroke="#001e36" stroke-width="11" fill="none"/><use href="#route" style="opacity:.5" transform="translate(0 2)"/><path d="M180 62 L307 171 L259 318 H101 L53 171 Z M180 62 V195 L307 171 M180 195 L259 318 M180 195 L101 318 M180 195 L53 171" stroke="#62e8fb" stroke-dasharray="3 7" stroke-width="3" fill="none"/></svg><div id="nodes"></div></div>
+<section id="intro"><button id="start" class="cta">潜水開始　▶</button><small>１人用　•　推理アドベンチャー</small></section>
+<section id="controls" hidden><p id="hint"></p><div class="row"><button id="log">調査ノート</button><button class="cta" id="vote">投票する</button></div></section>
+<div id="shade" hidden><article id="modal"></article></div>
+</main>
+<script src="game.js"></script>
+</body></html>
