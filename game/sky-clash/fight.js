@@ -218,7 +218,7 @@ function start(cpu){
 }
 $('two').onclick=()=>choose(false);$('one').onclick=()=>choose(true)
 function overlay(type,title,desc,ok){
- mode(type);document.querySelector('h2').textContent=title;$('details').textContent=desc;$('ok').textContent=ok;$('home').hidden=type==='help'
+ mode(type);document.querySelector('#overlay h2').textContent=title;$('details').textContent=desc;$('ok').textContent=ok;$('home').hidden=type==='help'
 }
 $('help').onclick=()=>overlay('help','HOW TO PLAY','スマホを横に持ち、左が1P、右が2P。60秒一本勝負！\n丸いパッドで移動。上で飛行、離すと着地。\n打撃は長押しで連続技。気弾で遠距離攻撃。\n直前に防御でダメージゼロ＋ゲージ回復！\n相手が近ければ反撃のチャンス。満タンで必殺技！','戻る')
 $('ok').onclick=()=>{unlock();if(phase==='paused'){resize();mode('fight')}else if(phase==='result')start(solo);else mode('menu')}
