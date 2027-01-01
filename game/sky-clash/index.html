@@ -12,7 +12,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:#080c21;color:white;overflow:hidden;font:800 3.7vmin system-ui,sans-serif}
 main{position:fixed;top:0;left:0;transform-origin:0 0;transform:var(--fit,scale(1));width:100vw;height:100dvh;overflow:hidden;--u:min(1dvh,.54vw)}
 @media(orientation:portrait){main{width:100dvh;height:100vw;transform-origin:0 0;transform:var(--fit,scale(1)) rotate(90deg) translateY(-100%);--u:min(1vw,.54dvh)}}
-canvas,#menu,#overlay{position:absolute;inset:0;width:100%;height:100%}
+main>canvas,#menu,#overlay{position:absolute;inset:0;width:100%;height:100%}
 #menu{background:linear-gradient(0deg,#06061e99,transparent 45%),url(duel.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3)}
 [hidden]{display:none!important}
 button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;border:none;display:flex;align-items:center;justify-content:center}
@@ -44,6 +44,18 @@ h2{font:italic 11vmin Anton,system-ui;margin:0;color:#ffe235;text-shadow:0 1vmin
 .pad .super{left:67%;bottom:52%;opacity:.65}
 .pad .ready{background:linear-gradient(#ffd233,#fb370b);border-color:white;opacity:1;box-shadow:0 0 4vmin gold}
 .solo .pad{width:94%}.solo .punch,.solo .shot{left:auto;right:2%}.solo .guard,.solo .super{left:auto;right:calc(18 * var(--u))}
+#menu .pick {
+ position:absolute; top:41%; left:6%; width:calc(37 * var(--u)); padding:1vmin;
+ flex-direction:column; border:.65vmin solid var(--team); border-radius:3vmin;
+ background:linear-gradient(#101329bd,#090b21fa); box-shadow:0 1vmin #05081b;
+ font-size:3.6vmin; --team:#65edff;
+}
+#menu .pick:last-child {left:auto;right:6%;--team:#ffab60}
+.pick b {color:var(--team);font:3.8vmin Anton,system-ui;letter-spacing:.07em}
+.pick canvas {width:calc(16 * var(--u));height:calc(20 * var(--u))}
+.pick:last-child canvas {transform:scaleX(-1)}
+.pick small {font-size:2.9vmin;color:#ffdf76}
+.pick span {font-size:3vmin;color:var(--team)}
 </style>
 <main>
 <canvas></canvas>
@@ -55,6 +67,8 @@ h2{font:italic 11vmin Anton,system-ui;margin:0;color:#ffe235;text-shadow:0 1vmin
 <button class="choice secondary" id="one" disabled>1人で遊ぶ　VS CPU</button>
 <a id="back" class="nav" href="../">‹ 一覧</a>
 <button id="help" class="nav">遊び方</button>
+<button class="pick" disabled><b>1P</b><canvas width="160" height="200"></canvas><strong></strong><span>かえる ▶</span></button>
+<button class="pick" disabled><b>2P / CPU</b><canvas width="160" height="200"></canvas><strong></strong><small></small><span>かえる ▶</span></button>
 </div>
 <div id="overlay" hidden><h2></h2><div id="details"></div>
 <button id="ok" class="choice">再開</button>
@@ -63,5 +77,5 @@ h2{font:italic 11vmin Anton,system-ui;margin:0;color:#ffe235;text-shadow:0 1vmin
 <button id="sound" class="nav">♪ ON</button>
 </main>
 <audio src="battle.mp3" preload="auto" loop></audio>
-<script src="fight.js?v=3"></script>
+<script src="fight.js?v=4"></script>
 </html>
