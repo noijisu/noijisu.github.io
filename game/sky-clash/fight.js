@@ -1,9 +1,12 @@
 const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),ctx=cv.getContext('2d')
 const music=document.querySelector('audio'),colors=['#18eaff','#ff7323']
 const roster=[
- {name:'KAI',special:'SKY BREAK',glow:'#22daff',label:'カイ',sprite:'kai.webp',level:'やさしい'},
- {name:'RIN',special:'SOLAR FLARE',glow:'#ff8528',label:'リン',sprite:'rin.webp',level:'ふつう'},
- {name:'HAKU',special:'JADE ROAR',glow:'#45ffb2',label:'ハク',sprite:'haku.webp',level:'つよい'}
+ {name:'KAI',special:'SKY BREAK',glow:'#22daff',label:'カイ',sprite:'kai.webp',level:'やさしい',style:'練習'},
+ {name:'RIN',special:'SOLAR FLARE',glow:'#ff8528',label:'リン',sprite:'rin.webp',level:'ふつう',style:'万能'},
+ {name:'HAKU',special:'JADE ROAR',glow:'#45ffb2',label:'ハク',sprite:'haku.webp',level:'つよい',style:'反撃'},
+ {name:'SORA',special:'VOLT RUSH',glow:'#c58aff',label:'ソラ',sprite:'sora.webp',level:'ふつう',style:'連打'},
+ {name:'EN',special:'DRAGON FIRE',glow:'#ff5441',label:'エン',sprite:'en.webp',level:'やさしい',style:'気弾'},
+ {name:'NAGI',special:'FROST EDGE',glow:'#5cefff',label:'ナギ',sprite:'nagi.webp',level:'つよい',style:'空中戦'}
 ]
 const selected=[0,1]
 let sound=localStorage.skySound!=='off',audio
@@ -98,26 +101,57 @@ function resize(){
 resize();addEventListener('resize',resize)
 if(window.ResizeObserver)new ResizeObserver(resize).observe(cv)
 const inputs=[],images=['arena.jpg',...roster.map(hero=>hero.sprite),'moves.webp'].map(src=>{let i=new Image;i.src=src;return i})
+const slots=[$('player'),$('opponent')]
+let choosing=0
+function portrait(canvas,index){
+ const [x,y,w,h]=frames[index][0]
+ const context=canvas.getContext('2d')
+ const scale=Math.min(canvas.width/w,canvas.height/h)
+ context.clearRect(0,0,canvas.width,canvas.height)
+ context.drawImage(images[index+1],x,y,w,h,(canvas.width-w*scale)/2,canvas.height-h*scale,w*scale,h*scale)
+}
+function selectSide(side){
+ choosing=side
+ const labels=['1P',solo?'CPU':'2P']
+ $('select').style.setProperty('--active',colors[side])
+ $('selectTitle').textContent=labels[side]+' のキャラを選択'
+ slots.forEach((button,i)=>{
+  const hero=roster[selected[i]]
+  button.setAttribute('aria-pressed',side===i)
+  button.querySelector('b').textContent=labels[i]
+  button.querySelector('strong').textContent=hero.label
+  button.querySelector('small').textContent=solo&&i?hero.level+'・'+hero.style:hero.special
+  portrait(button.querySelector('canvas'),selected[i])
+ })
+ Array.from($('roster').children).forEach((button,index)=>{
+  button.setAttribute('aria-pressed',index===selected[side])
+  button.querySelectorAll('b').forEach((badge,i)=>{
+   badge.textContent=selected[i]===index?labels[i]:''
+  })
+ })
+}
+function choose(cpu){
+ unlock()
+ solo=cpu
+ mode('select')
+ selectSide(0)
+}
+slots.forEach((button,i)=>button.onclick=()=>selectSide(i))
+$('cancel').onclick=()=>mode('menu')
+$('fight').onclick=()=>start(solo)
 Promise.all(images.map(i=>i.decode())).then(()=>{
- document.querySelectorAll('.pick').forEach((button,side)=>{
-  const preview=button.querySelector('canvas').getContext('2d')
-  function refresh(){
-   const index=selected[side]
-   const [x,y,w,h]=frames[index][0]
-   const scale=Math.min(160/w,200/h)
-   preview.clearRect(0,0,160,200)
-   preview.drawImage(images[index+1],x,y,w,h,(160-w*scale)/2,200-h*scale,w*scale,h*scale)
-   const hero=roster[index]
-   button.querySelector('strong').textContent=hero.label
-   if(side)button.querySelector('small').textContent='CPU '+hero.level
-  }
+ roster.forEach((hero,index)=>{
+  const button=document.createElement('button')
+  button.style.setProperty('--tone',hero.glow)
+  button.innerHTML='<canvas width="300" height="355"></canvas><strong></strong><b></b><b></b>'
+  button.querySelector('strong').textContent=hero.label
+  portrait(button.querySelector('canvas'),index)
   button.onclick=()=>{
-   selected[side]=(selected[side]+1)%roster.length
-   refresh()
-   beep(620)
+   selected[choosing]=index
+   beep(430+index*65)
+   selectSide(1)
   }
-  refresh()
-  button.disabled=false
+  $('roster').append(button)
  })
  $('two').disabled=$('one').disabled=false
  $('two').textContent='2人で対戦'
@@ -169,8 +203,9 @@ for(let i=0;i<2;i++){
 function mode(next){
  phase=next;resetControls()
  $('menu').hidden=next!=='menu'
+ $('select').hidden=next!=='select'
  $('pause').hidden=$('pads').hidden=next!=='fight'
- $('overlay').hidden=next==='end'||next==='fight'||next==='menu'
+ $('overlay').hidden=['end','fight','menu','select'].includes(next)
  $('sound').hidden=next==='fight'||next==='end'
  sync()
 }
@@ -181,7 +216,7 @@ function start(cpu){
  balls=[];particles=[];cutTime=0;freeze=shake=thought=0;clock=60;ready=1.25;music.currentTime=0
  mode('fight');beep(440,.33,.18,880)
 }
-$('two').onclick=()=>start(false);$('one').onclick=()=>start(true)
+$('two').onclick=()=>choose(false);$('one').onclick=()=>choose(true)
 function overlay(type,title,desc,ok){
  mode(type);document.querySelector('h2').textContent=title;$('details').textContent=desc;$('ok').textContent=ok;$('home').hidden=type==='help'
 }
@@ -238,7 +273,24 @@ function cpuMove(a,b){
  const roll=Math.random()
  const up=b.y>a.y+35
  const approach=distance>110?a.dir:0
- if(roster[a.hero].name==='KAI'){
+ const name=roster[a.hero].name
+ if(name==='EN'){
+  thought=.55+roll*.23
+  const act=roll<.32?'':a.energy>=100?'super':distance<112?'punch':'shot'
+  return {act,x:distance>345?approach*.45:0,y:up?-1:0}
+ }
+ if(name==='SORA'){
+  thought=.2+roll*.16
+  const act=roll<.18?'guard':a.energy>=100?'super':distance<125?'punch':''
+  return {act,x:approach*.85,y:up?-1:0}
+ }
+ if(name==='NAGI'){
+  thought=.14+roll*.08
+  const dodge=balls.some(p=>p.a===b&&!p.hit&&Math.abs(a.x-p.x)<215)
+  const act=up||a.y>b.y+55?'':a.energy>=100?'super':distance<126?'punch':roll<.52?'shot':''
+  return {act,x:approach,y:up||dodge||roll>.86?-1:0}
+ }
+ if(name==='KAI'){
   thought=.5+Math.random()*.35
   if(roll<.22)return {act:'',x:0,y:0}
   const act=a.energy>=100?'super':distance<118?'punch':roll<.5?'shot':''
@@ -316,8 +368,8 @@ function step(dt){
  if(v!=='super'||a.energy>=100){
  a.action=v;a.anim=v==='super'?.75:v==='shot'?.33:.225
  a.cd=a.anim+(v==='punch'?.069:.18)
- // Give beginners a clear opening after each of Kai's attacks.
- if(solo&&a.i&&roster[a.hero].name==='KAI'){
+ // Leave a counterattack window on easy difficulty.
+ if(solo&&a.i&&roster[a.hero].level==='やさしい'){
   a.cd+=.7
   a.brain={act:'',x:0,y:0}
   thought=a.cd
@@ -382,7 +434,10 @@ function line(x,y,X,Y,w,col){
 const frames=[
  [[12,0,345,416,201],[428,24,392,382,617],[853,20,469,392,1044],[1326,23,443,396,1506],[23,465,342,411,211],[439,424,320,420,602],[826,471,455,406,1030],[1347,450,392,427,1555]],
  [[43,0,317,425,206],[428,18,400,403,637],[862,0,460,423,1082],[1340,0,429,424,1518],[42,442,324,436,199],[472,427,316,400,625],[840,451,433,427,1044],[1328,453,397,422,1544]],
- [[24,21,329,401,198],[433,41,385,370,642],[864,39,448,383,1060],[1335,11,427,411,1505],[24,487,342,387,202],[447,443,317,397,610],[825,492,447,382,1020],[1346,467,393,407,1558]]
+ [[24,21,329,401,198],[433,41,385,370,642],[864,39,448,383,1060],[1335,11,427,411,1505],[24,487,342,387,202],[447,443,317,397,610],[825,492,447,382,1020],[1346,467,393,407,1558]],
+ [[54,14,251,323,184],[375,47,288,277,519],[744,26,329,311,876],[1121,15,310,321,1242],[42,388,275,313,179],[401,369,218,302,512],[710,397,324,301,846],[1129,382,276,319,1275],[34,819,280,252,174],[405,724,225,344,519],[740,834,262,236,876],[1121,735,266,339,1256]],
+ [[55,17,249,329,184],[373,44,300,290,523],[737,25,332,317,870],[1127,15,309,327,1247],[42,379,269,328,176],[417,363,209,315,523],[715,384,329,320,853],[1127,386,278,317,1274],[42,831,272,237,178],[421,721,205,347,525],[745,829,260,238,880],[1171,729,207,339,1276]],
+ [[27,35,266,298,165],[375,50,282,275,516],[731,35,330,298,863],[1101,22,328,311,1229],[37,398,271,296,172],[395,370,237,297,515],[714,404,325,290,850],[1107,381,300,314,1265],[35,834,269,235,169],[410,726,237,341,530],[760,852,254,217,892],[1127,739,262,334,1260]]
 ]
 // The extra sheet has one row per fighter and four 362px cells per row.
 const crouch=8, uppercut=9, kneel=10, victory=11
@@ -467,13 +522,13 @@ function advanceFinish(dt){
  }
 }
 function drawSprite(a,p){
- if(p>=crouch){
+ if(p>=crouch&&a.hero<3){
   const size=362, scale=.49
   c.drawImage(images.at(-1),(p-crouch)*size,a.hero*size,size,size,
     -181*scale,-353*scale,size*scale,size*scale)
  }else{
   const [sx,sy,sw,sh,mid]=frames[a.hero][p]
-  const scale=.375
+  const scale=a.hero<3?.375:155/frames[a.hero][0][3]
   c.drawImage(images[1+a.hero],sx,sy,sw,sh,(sx-mid)*scale,-sh*scale,sw*scale,sh*scale)
  }
 }
@@ -655,7 +710,14 @@ function draw(){
  }
  if(phase==='end'){
   const age=finishDuration-wait
-  const title=age<1.05?(F.some(a=>!a.hp)?'K.O.':'TIME UP'):winner<0?'DRAW':roster[F[winner].hero].name+' WINS!'
+  let title=F.some(a=>!a.hp)?'K.O.':'TIME UP'
+  if(age>=1.05){
+   title='DRAW'
+   if(winner>=0){
+    const player=winner&&solo?'CPU':winner+1+'P'
+    title=player+'  '+roster[F[winner].hero].name+' WINS!'
+   }
+  }
   text(title,W/2,age<.55?195:133,age<.55?90:55,'#ffda30')
  }
 }

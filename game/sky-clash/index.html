@@ -44,18 +44,33 @@ h2{font:italic 11vmin Anton,system-ui;margin:0;color:#ffe235;text-shadow:0 1vmin
 .pad .super{left:67%;bottom:52%;opacity:.65}
 .pad .ready{background:linear-gradient(#ffd233,#fb370b);border-color:white;opacity:1;box-shadow:0 0 4vmin gold}
 .solo .pad{width:94%}.solo .punch,.solo .shot{left:auto;right:2%}.solo .guard,.solo .super{left:auto;right:calc(18 * var(--u))}
-#menu .pick {
- position:absolute; top:41%; left:6%; width:calc(37 * var(--u)); padding:1vmin;
- flex-direction:column; border:.65vmin solid var(--team); border-radius:3vmin;
- background:linear-gradient(#101329bd,#090b21fa); box-shadow:0 1vmin #05081b;
- font-size:3.6vmin; --team:#65edff;
+#select{
+ position:absolute;inset:0;display:grid;place-items:center;
+ grid-template:19% 61% 20% / 26% 48% 26%;
+ background:linear-gradient(105deg,#042152e8,#0d0d29e8 48%,#411923e8),url(arena.jpg) center/cover
 }
-#menu .pick:last-child {left:auto;right:6%;--team:#ffab60}
-.pick b {color:var(--team);font:3.8vmin Anton,system-ui;letter-spacing:.07em}
-.pick canvas {width:calc(16 * var(--u));height:calc(20 * var(--u))}
-.pick:last-child canvas {transform:scaleX(-1)}
-.pick small {font-size:2.9vmin;color:#ffdf76}
-.pick span {font-size:3vmin;color:var(--team)}
+#select h2{grid-column:1/-1;font-size:calc(8 * var(--u));color:#fff}
+#cancel{left:3%}
+#roster{display:grid;width:100%;height:100%;grid-template:repeat(2,1fr)/repeat(3,1fr);gap:1.6vmin}
+#roster button,.slot{
+ position:relative;overflow:hidden;flex-direction:column;border:.55vmin solid #ffffff40;
+ border-radius:2vmin;padding:0;background:linear-gradient(145deg,var(--tone),#101637 76%);
+}
+#roster button{min-height:0;min-width:0}
+#roster canvas{position:absolute;top:0;height:100%;width:100%;object-fit:contain}
+#roster strong{position:absolute;bottom:0;background:#080e26eb;width:100%;font-size:3.6vmin}
+#roster b{position:absolute;top:0;font:3.4vmin Anton;color:#04102b;padding:0 1vmin}
+#roster b:first-of-type{left:0;background:#65eeff}
+#roster b:last-of-type{right:0;background:#ffac59}
+#roster [aria-pressed=true],.slot[aria-pressed=true]{border-color:var(--active);box-shadow:0 0 3vmin var(--active)}
+.slot{width:84%;height:100%;--tone:#1062ad}
+#opponent{--tone:#bd4a23}
+.slot b{font:italic 5vmin Anton;color:#fff}
+.slot strong{font-size:4.5vmin}
+.slot small{font-size:3vmin;color:#ffde78}
+.slot canvas{height:60%;width:100%;object-fit:contain;min-height:0}
+#opponent canvas{transform:scaleX(-1)}
+#fight{grid-column:2}
 </style>
 <main>
 <canvas></canvas>
@@ -67,8 +82,14 @@ h2{font:italic 11vmin Anton,system-ui;margin:0;color:#ffe235;text-shadow:0 1vmin
 <button class="choice secondary" id="one" disabled>1人で遊ぶ　VS CPU</button>
 <a id="back" class="nav" href="../">‹ 一覧</a>
 <button id="help" class="nav">遊び方</button>
-<button class="pick" disabled><b>1P</b><canvas width="160" height="200"></canvas><strong></strong><span>かえる ▶</span></button>
-<button class="pick" disabled><b>2P / CPU</b><canvas width="160" height="200"></canvas><strong></strong><small></small><span>かえる ▶</span></button>
+</div>
+<div id="select" hidden>
+<button class="nav" id="cancel">‹ 戻る</button>
+<h2 id="selectTitle"></h2>
+<button class="slot" id="player"><b></b><canvas width="340" height="410"></canvas><strong></strong><small></small></button>
+<div id="roster"></div>
+<button class="slot" id="opponent"><b></b><canvas width="340" height="410"></canvas><strong></strong><small></small></button>
+<button class="choice" id="fight">対戦スタート</button>
 </div>
 <div id="overlay" hidden><h2></h2><div id="details"></div>
 <button id="ok" class="choice">再開</button>
@@ -77,5 +98,5 @@ h2{font:italic 11vmin Anton,system-ui;margin:0;color:#ffe235;text-shadow:0 1vmin
 <button id="sound" class="nav">♪ ON</button>
 </main>
 <audio src="battle.mp3" preload="auto" loop></audio>
-<script src="fight.js?v=5"></script>
+<script src="fight.js?v=6"></script>
 </html>
