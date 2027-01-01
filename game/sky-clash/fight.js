@@ -1,4 +1,6 @@
 const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),ctx=cv.getContext('2d')
+const version=new URL(document.currentScript.src).searchParams.get('v')
+$('version').textContent='Ver. '+version
 const music=document.querySelector('audio'),colors=['#18eaff','#ff7323']
 const roster=[
  {name:'KAI',special:'SKY BREAK',glow:'#22daff',label:'カイ',sprite:'kai.webp',level:'やさしい',style:'練習'},

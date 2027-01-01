@@ -24,6 +24,7 @@ h1 small{font:900 calc(4.6 * var(--u)) system-ui;letter-spacing:.48em;padding-le
 .choice{background:linear-gradient(#fff36a,#ffae11);border:.8vmin solid #0e1023;color:#10132b;width:calc(64 * var(--u));height:calc(13 * var(--u));font-size:calc(5 * var(--u));font-weight:1000;box-shadow:0 1vmin #080b1c,inset 0 .6vmin #fff9;border-radius:2.4vmin;transform:skew(-7deg)}
 .secondary{background:linear-gradient(#38446c,#131931);color:#fff;font-size:calc(4 * var(--u));height:calc(10.5 * var(--u))}
 .nav{position:absolute;top:4%;background:#0a102be8;border:.4vmin solid #ffffff70;border-radius:2vmin;padding:0 3vmin;font-size:3.5vmin;height:10vmin}
+#version{position:absolute;bottom:5%;left:3%;font:700 3vmin system-ui;color:#fff;background:#080c21c9;border-radius:1vmin;padding:.5vmin 1.5vmin}
 #back{left:3%}#sound{right:3%}#help{right:3%;bottom:5%;top:auto}
 #pause{left:50%;translate:-50%;top:16%;height:8vmin;font:bold 3.5vmin sans-serif}
 #overlay{background:#060a22ad;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3vmin;text-align:center}
@@ -82,6 +83,7 @@ h2{font:italic 11vmin Anton,system-ui;margin:0;color:#ffe235;text-shadow:0 1vmin
 <button class="choice" id="two" disabled>読み込み中…</button>
 <button class="choice secondary" id="one" disabled>1人で遊ぶ　VS CPU</button>
 <a id="back" class="nav" href="../">‹ 一覧</a>
+<small id="version"></small>
 <button id="help" class="nav">遊び方</button>
 </div>
 <div id="select" hidden>
@@ -99,5 +101,5 @@ h2{font:italic 11vmin Anton,system-ui;margin:0;color:#ffe235;text-shadow:0 1vmin
 <button id="sound" class="nav">♪ ON</button>
 </main>
 <audio src="battle.mp3" preload="auto" loop></audio>
-<script src="fight.js?v=8"></script>
+<script src="fight.js?v=9"></script>
 </html>
