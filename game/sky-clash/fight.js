@@ -100,7 +100,7 @@ function resize(){
 }
 resize();addEventListener('resize',resize)
 if(window.ResizeObserver)new ResizeObserver(resize).observe(cv)
-const inputs=[],images=['arena.jpg',...roster.map(hero=>hero.sprite),'moves.webp'].map(src=>{let i=new Image;i.src=src;return i})
+const inputs=[],images=['arena.jpg',...roster.map(hero=>hero.sprite),'sweep.webp','moves.webp'].map(src=>{let i=new Image;i.src=src;return i})
 const slots=[$('player'),$('opponent')]
 let choosing=0
 function portrait(canvas,index){
@@ -211,7 +211,7 @@ function mode(next){
 }
 function start(cpu){
  unlock();solo=cpu;resize()
- F=[0,1].map(i=>({i,hero:selected[i],x:W*(i?.72:.28),y:0,dir:i?-1:1,hp:160,trail:160,energy:35,stun:0,cd:0,v:0,combo:0,chain:0,anim:0,action:'',pose:0,landing:0,launch:0,guardHeld:false,parry:0,parryLock:0,flash:0,bonus:0,block:false,brain:{}}))
+ F=[0,1].map(i=>({i,hero:selected[i],x:W*(i?.72:.28),y:0,dir:i?-1:1,hp:160,trail:160,energy:35,stun:0,cd:0,v:0,combo:0,chain:0,anim:0,action:'',pose:0,low:false,landing:0,launch:0,guardHeld:false,parry:0,parryLock:0,flash:0,bonus:0,block:false,brain:{}}))
  $('pads').classList.toggle('solo',solo);inputs[1].el.hidden=solo
  balls=[];particles=[];cutTime=0;freeze=shake=thought=0;clock=60;ready=1.25;music.currentTime=0
  mode('fight');beep(440,.33,.18,880)
@@ -220,10 +220,10 @@ $('two').onclick=()=>choose(false);$('one').onclick=()=>choose(true)
 function overlay(type,title,desc,ok){
  mode(type);document.querySelector('#overlay h2').textContent=title;$('details').textContent=desc;$('ok').textContent=ok;$('home').hidden=type==='help'
 }
-$('help').onclick=()=>overlay('help','HOW TO PLAY','スマホを横に持ち、左が1P、右が2P。60秒一本勝負！\n丸いパッドで移動。上で飛行、離すと着地。\n打撃は長押しで連続技。気弾で遠距離攻撃。\n直前に防御でダメージゼロ＋ゲージ回復！\n相手が近ければ反撃のチャンス。満タンで必殺技！','戻る')
+$('help').onclick=()=>overlay('help','HOW TO PLAY','スマホを横に持ち、左が1P、右が2P。60秒一本勝負！\n左右で移動、上で飛行。打撃長押しで連続技。\n下でしゃがんで打撃・気弾を回避。下＋打撃で足払い！\n足払いは下＋防御か斜め後ろ下でガード。\n直前に防御でゲージ回復。満タンで必殺技！','戻る')
 $('ok').onclick=()=>{unlock();if(phase==='paused'){resize();mode('fight')}else if(phase==='result')start(solo);else mode('menu')}
 $('home').onclick=()=>mode('menu')
-function pause(){if(phase==='fight')overlay('paused','PAUSE','上にスライドで飛行　／　打撃長押しで連続攻撃','再開')}
+function pause(){if(phase==='fight')overlay('paused','PAUSE','上で飛行、下でしゃがみ。下＋打撃で足払い。\n下＋防御または斜め後ろ下で下段ガード。','再開')}
 $('pause').onclick=pause
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 function spark(x,y,color,n=14){
@@ -232,9 +232,11 @@ function spark(x,y,color,n=14){
  particles.push({x,y,color:i%2?color:'white',vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.08+Math.random()*.22})
  }
 }
-function strike(a,b,d,power,lift){
+function strike(a,b,d,power,lift,lowHit=false){
+ const guard=b.block&&(!lowHit||b.low)
+ b.impactHeight=lowHit?338:284
  b.flash=.24
- b.parried=b.block&&b.parry>0
+ b.parried=guard&&b.parry>0
  if(b.parried){
   b.parry=0
   b.bonus=.72
@@ -246,17 +248,20 @@ function strike(a,b,d,power,lift){
    a.anim=0
    a.action=''
    a.v=-a.dir*180
+   a.low=false
    a.pose=7
   }
   freeze=.085
-  spark(b.x,284-b.y,'#76ffe9',28)
+  spark(b.x,b.impactHeight-b.y,'#76ffe9',28)
   beep(930,.2,.16,1640)
   return
  }
- let guard=b.block,amount=guard?Math.ceil(d*.18):d
+ const amount=guard?Math.ceil(d*.18):d
  b.hp=Math.max(0,b.hp-amount)
  b.v=a.dir*(guard?120:power?960:280)
  if(!guard){
+ b.low=false
+ b.block=false
  b.pose=7
  b.stun=power?.46:lift?.27:.21
  if(lift)b.launch=480
@@ -264,7 +269,7 @@ function strike(a,b,d,power,lift){
  a.combo=a.chain>0?a.combo+1:1;a.chain=.75
  }
  b.energy=Math.min(100,b.energy+d*.86);a.energy=Math.min(100,a.energy+(power?0:7))
- spark(b.x-b.dir*-24,284-b.y,guard?'#76eaff':'#ffb01f',power?56:18)
+ spark(b.x-b.dir*-24,b.impactHeight-b.y,guard?'#76eaff':'#ffb01f',power?56:18)
  shake=guard?2:power?15:6;freeze=power?.092:.042
  impact(guard?4200:1600,power?.45:.16,.52);beep(guard?950:245,.18,.3,guard?440:55,'triangle')
 }
@@ -274,6 +279,10 @@ function cpuMove(a,b){
  const up=b.y>a.y+35
  const approach=distance>110?a.dir:0
  const name=roster[a.hero].name
+ if(!a.y&&distance<148&&b.low&&roll<.68){
+  thought=.25
+  return {act:'punch',x:0,y:1}
+ }
  if(name==='EN'){
   thought=.55+roll*.23
   const act=roll<.32?'':a.energy>=100?'super':distance<112?'punch':'shot'
@@ -298,8 +307,10 @@ function cpuMove(a,b){
  }
  if(roster[a.hero].name==='HAKU'){
   thought=.1+Math.random()*.07
-  const incoming=balls.some(p=>p.a===b&&!p.hit&&Math.abs(p.y-(284-a.y))<65&&
+  const incoming=balls.some(p=>p.a===b&&!p.hit&&projectileInReach(p,a)&&
    (a.x-p.x)*p.dir>0&&(a.x-p.x)*p.dir<150)
+  if(!a.y&&b.action==='sweep'&&b.anim>0&&!b.fired&&distance<160&&roll<.65)
+   return {act:'guard',x:0,y:1}
   const attacking=b.anim>0&&!b.fired&&(b.action==='super'||distance<145)
   if((incoming||attacking)&&roll<.78)return {act:'guard',x:0,y:0}
   const aligned=Math.abs(b.y-a.y)<65
@@ -324,6 +335,12 @@ function command(a,b){
  let act=keys.includes('guard')?'guard':k.until>now&&k.tap?k.tap:keys.at(-1)
  return {x:k.x,y:k.y,act}
 }
+function projectileInReach(p,target){
+ if(p.big)return Math.abs(284-target.y-p.y)<90
+ // A regular shot crosses at shoulder height and passes over a low stance.
+ const height=358-target.y-p.y
+ return !target.low&&height>=-12&&height<=170
+}
 function step(dt){
  if(cutTime>0){cutTime=Math.max(0,cutTime-dt);return}
  if(freeze>0){freeze-=dt;return}
@@ -341,14 +358,16 @@ function step(dt){
  a.bonus-=dt
  a.parry-=dt
  a.parryLock-=dt
- a.block=free&&k.act==='guard'
+ const down=k.y>.48
+ const downBack=down&&k.x*a.dir<-.35&&!k.act
+ a.block=free&&(k.act==='guard'||(!a.y&&downBack))
  if(a.block&&!a.guardHeld&&a.parryLock<=0){
   a.parry=.12
   a.parryLock=.48
  }
- a.guardHeld=k.act==='guard'
+ a.guardHeld=k.act==='guard'||downBack
  if(!a.block)a.parry=0
- let moving=free&&!a.block&&Math.abs(k.x)>.16
+ let moving=free&&!a.block&&Math.abs(k.x)>.16&&(a.y>0||!down)
  if(moving)a.x+=k.x*dt*345
  const oldHeight=a.y
  a.landing-=dt
@@ -363,10 +382,13 @@ function step(dt){
   a.landing=.09
   spark(a.x,354,'#d1f5ff',6)
  }
+ a.low=!a.y&&((free&&down)||(a.anim>0&&a.action==='sweep'))
  if(free&&!a.block&&a.cd<=0&&k.act){
- let v=k.act
+ let v=a.low&&k.act==='punch'?'sweep':k.act
  if(v!=='super'||a.energy>=100){
- a.action=v;a.anim=v==='super'?.75:v==='shot'?.33:.225
+ a.low=v==='sweep'
+ a.action=v
+ a.anim=v==='sweep'?.34:v==='super'?.75:v==='shot'?.33:.225
  a.cd=a.anim+(v==='punch'?.069:.18)
  // Leave a counterattack window on easy difficulty.
  if(solo&&a.i&&roster[a.hero].level==='やさしい'){
@@ -374,7 +396,8 @@ function step(dt){
   a.brain={act:'',x:0,y:0}
   thought=a.cd
  }
- a.wind=v==='super'?.32:v==='shot'?.14:.075
+ a.wind=v==='sweep'?.125:v==='super'?.32:v==='shot'?.14:.075
+ if(v==='sweep'){a.v=0;impact(1250,.15,.16)}
  a.upper=v==='punch'&&(a.y>5||a.chain>0&&a.combo%4===2)
  a.fired=false;a.kick=v==='punch'&&a.chain>0&&a.combo%2===1
  inputs[a.i].tap=''
@@ -395,11 +418,14 @@ function step(dt){
  a.fired=true
  a.pose=fightPose(a,false)
  let b=F[1-a.i]
- if(a.action==='punch'){
- if(Math.abs(a.x-b.x)<131&&Math.abs(a.y-b.y)<80)hits.push([a,b,a.kick?13:10,false,a.upper])
+ const distance=Math.abs(a.x-b.x)
+ if(a.action==='sweep'){
+  if(distance<150&&b.y<38)hits.push([a,b,12,false,false,true])
+ }else if(a.action==='punch'){
+ if(distance<131&&!b.low&&Math.abs(a.y-b.y)<80)hits.push([a,b,a.kick?13:10,false,a.upper])
  }else{
  let big=a.action==='super'
- balls.push({a,x:a.x+a.dir*57,y:284-a.y,dir:a.dir,big,life:big?.32:2,hit:false})
+ balls.push({a,x:a.x+a.dir*57,y:(big?284:211)-a.y,dir:a.dir,big,life:big?.32:2,hit:false})
  beep(big?550:1050,big?.48:.19,.17,90,'sawtooth')
  if(big){impact(1300,.5,.5);shake=8}
  }
@@ -409,7 +435,7 @@ function step(dt){
  p.life-=dt
  if(!p.big)p.x+=p.dir*560*dt
  let b=F[1-p.a.i]
- if(!p.hit&&(p.big?(b.x-p.x)*p.dir>-20:Math.abs(b.x-p.x)<48)&&Math.abs(284-b.y-p.y)<(p.big?90:62)){
+ if(!p.hit&&(p.big?(b.x-p.x)*p.dir>-20:Math.abs(b.x-p.x)<48)&&projectileInReach(p,b)){
  hits.push([p.a,b,p.big?38:12,p.big]);p.hit=true;if(!p.big)p.life=0
  }
  }
@@ -440,11 +466,12 @@ const frames=[
  [[27,35,266,298,165],[375,50,282,275,516],[731,35,330,298,863],[1101,22,328,311,1229],[37,398,271,296,172],[395,370,237,297,515],[714,404,325,290,850],[1107,381,300,314,1265],[35,834,269,235,169],[410,726,237,341,530],[760,852,254,217,892],[1127,739,262,334,1260]]
 ]
 // The extra sheet has one row per fighter and four 362px cells per row.
-const crouch=8, uppercut=9, kneel=10, victory=11
+const crouch=8, uppercut=9, kneel=10, victory=11, sweep=12
 const finishDuration=2.45
 let winner=-1
 function fightPose(a,moving){
  if(a.stun>0)return 7
+ if(a.low)return a.action==='sweep'&&a.fired&&a.anim>.07?sweep:crouch
  if(a.anim>0){
   if(a.action==='punch'){
    if(!a.fired)return a.upper?crouch:a.kick?5:1
@@ -522,7 +549,11 @@ function advanceFinish(dt){
  }
 }
 function drawSprite(a,p){
- if(p>=crouch&&a.hero<3){
+ if(p===sweep){
+  const bottom=[406,405,381,378,373,374][a.hero]
+  c.drawImage(images.at(-2),a.hero%2*627,Math.floor(a.hero/2)*418,627,418,
+    -67,-bottom*.34,627*.34,418*.34)
+ }else if(p>=crouch&&a.hero<3){
   const size=362, scale=.49
   c.drawImage(images.at(-1),(p-crouch)*size,a.hero*size,size,size,
     -181*scale,-353*scale,size*scale,size*scale)
@@ -553,7 +584,12 @@ function drawFighter(a){
   }
   c.shadowBlur=16;c.shadowColor=col
  }
- if(!a.finish&&p===uppercut){
+ if(!a.finish&&p===sweep){
+  const t=clamp((.215-a.anim)/.145,0,1)
+  c.translate(13*Math.sin(t*Math.PI),0)
+  line(16,-9,130,-9,6,col+'bb')
+  line(36,-17,145,-17,2,'white')
+ }else if(!a.finish&&p===uppercut){
   const lift=Math.sin(Math.PI*clamp((.15-a.anim)/.16,0,1))
   c.translate(16*lift,-32*lift)
   for(let j=0;j<3;j++){
@@ -569,7 +605,7 @@ function drawFighter(a){
  drawSprite(a,p)
  c.restore()
  if(a.block){
-  c.beginPath();c.arc(x,y-78,84,a.dir>0?-.88:2.26,a.dir>0?.88:4.02);c.fillStyle=a.parry>0?'#4dffdfca':'#89eeff77';c.fill();c.strokeStyle='white';c.lineWidth=4;c.stroke()
+  c.beginPath();c.arc(x,y-(a.low?48:78),a.low?69:84,a.dir>0?-.88:2.26,a.dir>0?.88:4.02);c.fillStyle=a.parry>0?'#4dffdfca':'#89eeff77';c.fill();c.strokeStyle='white';c.lineWidth=4;c.stroke()
  }
  if(!a.finish&&a.y<92&&a.hp)text(solo&&a.i?'CPU':a.i+1+'P',x,y-(p===uppercut?220:174),19,col)
 }
@@ -587,6 +623,12 @@ function hud(a){
  text(i?name+(solo?'   CPU':'   2P'):'1P   '+name,i?W-33:33,22,24,col,align)
  if(!a.finish&&a.bonus>0)text('JUST GUARD',i?W-42:42,113,30,'#7ffff0',align)
  else if(!a.finish&&a.chain>0&&a.combo>=2)text(a.combo+' HIT',i?W-42:42,113,34,'#ffec39',align)
+ const pad=inputs[i].el
+ if(pad.classList.contains('low')!==a.low){
+  pad.classList.toggle('low',a.low)
+  pad.querySelector('.punch span').textContent=a.low?'足払':'打撃'
+  pad.querySelector('.guard span').textContent=a.low?'下段':'防御'
+ }
  inputs[i].el.querySelector('.super').classList.toggle('ready',a.energy>=100)
 }
 const cutDuration=.53
@@ -633,7 +675,7 @@ function drawImpact(a){
  const t=1-a.flash/.24
  const col=a.parried?'#80fff5':'#ffe58a'
  c.save()
- c.translate(a.x+a.dir*24,284-a.y)
+ c.translate(a.x+a.dir*24,a.impactHeight-a.y)
  c.globalAlpha=1-t
  c.strokeStyle=col
  c.lineWidth=8*(1-t)
