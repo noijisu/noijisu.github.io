@@ -1,0 +1,45 @@
+*{box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+body{margin:0;background:#25172a;color:#fff7da;font:900 16px system-ui,sans-serif;overflow:hidden}
+main{position:absolute;width:100dvw;height:100dvh;display:flex;flex-direction:column;--u:min(1dvw,2dvh);font-size:calc(2 * var(--u))}
+@media(orientation:portrait){main{width:100dvh;height:100dvw;transform-origin:0 0;transform:translateX(100dvw) rotate(90deg);--u:min(1dvh,2dvw)}}
+#world{position:relative;min-height:0;flex:1;background:center/100% 100% url(forest.jpg);overflow:hidden}
+#field{width:100%;height:100%;display:block}
+header{position:absolute;inset:3% 3% auto;display:flex;gap:.6em;z-index:2;pointer-events:none}
+button,a{font:inherit;border:.15em solid #492414;border-radius:.8em;padding:.42em .8em;background:linear-gradient(#fffbd9,#ffdb92);color:#4e2515;box-shadow:inset 0 .13em #fff9,0 .19em #602c1d;cursor:pointer;text-decoration:none}
+header>*{pointer-events:auto;font-size:.88em}
+#sound{margin-left:auto}
+button:active{transform:translateY(.14em)}
+button:disabled{filter:saturate(.4) brightness(.72)}
+#home{position:absolute;inset:0;text-align:center}
+h1{font-size:4.25em;letter-spacing:-.06em;margin:0;position:absolute;top:5%;width:100%;color:#ffed58;-webkit-text-stroke:.135em #52240e;paint-order:stroke fill;text-shadow:0 .105em #a84313,0 .14em #54200f;transform:rotate(-4deg);font-weight:1000}
+h1 span{color:#fffbe2}
+#home p{position:absolute;top:30%;width:100%;color:white;text-shadow:0 2px 3px #431c12;-webkit-text-stroke:.26em #492312;paint-order:stroke fill;margin:0}
+#stages{position:absolute;display:flex;gap:1em;bottom:5%;justify-content:center;width:100%}
+#stages button,#again{font-size:1.2em;background:linear-gradient(#ffed69,#ff9628);padding:.6em 1.5em}
+#hud{display:flex;justify-content:space-between;position:absolute;inset:16% 3% auto;text-align:center;font-size:.94em}
+#hud div{background:#452433;border:.18em solid #fff2b4;width:23%;border-radius:1em;overflow:hidden;position:relative;box-shadow:0 3px #522517}
+#hud i{position:absolute;inset:0;background:#16ae95;transform-origin:left}
+#hud #right i{background:#d94b87;transform-origin:right}
+#hud b{position:relative;text-shadow:0 1px 2px #291332}
+#stage,#notice{background:#392023de;border-radius:2em;padding:.15em 1em}
+#notice{position:absolute;top:34%;left:50%;transform:translateX(-50%);color:#fff39c;white-space:nowrap}
+#notice:empty{display:none}
+footer{display:flex;height:calc(14 * var(--u));justify-content:center;align-items:center;gap:1.3em;background:linear-gradient(#774224,#3a201a);border-top:.32em solid #ffcb69;padding:.5em 3%}
+section{display:grid;grid-template-columns:auto auto;align-items:center;text-align:center;gap:.15em .5em}
+label{font-size:.8em}
+#nut{font-size:1.65em;color:#ffe36c;font-variant-numeric:tabular-nums;min-width:2.2em}
+#farm{grid-column:span 2;font-size:.9em;background:linear-gradient(#ccff81,#80d03a)}
+#army{display:flex;gap:.8em;height:100%}
+#army button,#power{position:relative;width:8.2em;height:100%;padding:.1em .45em;display:flex;align-items:center;justify-content:space-around;flex-direction:column;overflow:hidden}
+#army canvas{height:62%;max-width:90%;object-fit:contain}
+#army span{font-size:.8em}
+#army b{position:absolute;top:.2em;right:.2em;background:#612d17;border-radius:1em;color:#ffeb72;padding:.05em .35em;font-size:.9em}
+#army button:after{content:'';position:absolute;inset:0;background:#24182c88;transform-origin:bottom;transform:scaleY(var(--cool,0))}
+#power{color:white;background:linear-gradient(#ff9359,#d83429);font-size:.9em}
+#power:before{content:'★';font-size:2.4em;color:#fff056;line-height:1}
+#overlay{position:absolute;inset:0;background:#1d0b2499;z-index:3;display:grid;place-items:center}
+article{text-align:center;background:#fff2c9;color:#52301e;border:.32em solid #6f381e;box-shadow:0 .3em #392015;border-radius:1.4em;padding:1em 2em}
+h2{margin:0;font-size:2em}
+article p{line-height:1.65;white-space:pre-line}
+article button{margin:.4em}

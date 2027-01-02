@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>どんぐり防衛隊</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<main>
+<div id="world"><canvas width="1200" height="600" id="field"></canvas>
+<header><a href="../" aria-label="ゲーム一覧">‹ 一覧</a><button id="sound">♪ ON</button><button id="speed" hidden>×1</button><button id="pause" hidden>Ⅱ</button></header>
+<div id="home">
+<h1>どんぐり<span>防衛隊</span></h1>
+<p>仲間を出撃させて、キノコ城を落とそう！</p>
+<div id="stages"><button disabled>仲間を集めています…</button></div>
+</div>
+<div id="hud" hidden>
+<div id="left"></div><strong id="stage"></strong><div id="right"></div>
+</div>
+<div id="notice"></div>
+</div>
+<footer hidden>
+<section><label>どんぐり</label><b id="nut"></b><button id="farm"></button></section>
+<div id="army"></div>
+<button id="power">流星アタック</button>
+</footer>
+<div id="overlay" hidden><article><h2></h2><p></p><button id="again"></button><button id="back">ステージ選択</button></article></div>
+</main>
+<script src="game.js"></script></html>
