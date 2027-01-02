@@ -17,7 +17,28 @@ const ring=$('ring'), c=ring.getContext('2d'), panel=$('panel'), music=document.
 const bars=[...document.querySelectorAll('progress')]
 let team=[0,1],stage=1,level=0,question,deck,review,missed,hp,total,combo,best,correct,attack,ended
 let sound=localStorage.kukuSound!=='off',audio
-music.volume=.15
+let remaining=0,limit=0,lastTick=0,warning=0
+music.volume=.24
+function unlock(){
+ if(sound&&!audio&&window.AudioContext)audio=new AudioContext()
+ if(sound)audio?.resume()
+ setSound()
+}
+function tick(){
+ const now=performance.now()
+ if(!question||attack||ended||panel.open||document.hidden){lastTick=now;return}
+ remaining=Math.max(0,remaining-(now-lastTick))
+ lastTick=now
+ const seconds=Math.ceil(remaining/1000)
+ $('time').style.transform='scaleX('+remaining/limit+')'
+ $('timer').classList.toggle('danger',seconds<=3)
+ if(seconds!==warning){
+  warning=seconds
+  $('seconds').textContent=seconds
+  if(seconds>0&&seconds<=3)tone(660,440,.11)
+ }
+ if(!remaining)answer(null)
+}
 function setSound(){
  $('wave').setAttribute('d',sound?'M16 9q3 3 0 6M19 6q6 6 0 12':'M16 9l6 6m0-6l-6 6')
  $('sound').setAttribute('aria-pressed',sound)
@@ -36,7 +57,7 @@ function tone(from,to,duration,delay=0){
  o.start(t);o.stop(t+duration)
 }
 $('sound').onclick=()=>{localStorage.kukuSound=(sound=!sound)?'on':'off';setSound()}
-document.addEventListener('visibilitychange',setSound)
+document.addEventListener('visibilitychange',()=>{lastTick=performance.now();setSound()})
 function portraits(){
  document.querySelectorAll('section').forEach((el,i)=>{
   const id=team[i],ctx=el.querySelector('canvas').getContext('2d')
@@ -55,6 +76,9 @@ function shuffle(list){
 }
 function start(){
  panel.close()
+ document.body.classList.remove('intro')
+ unlock()
+ tone(440,660,.16);tone(660,990,.23,.12)
  team[1]=(team[0]+stage)%6
  portraits()
  hp=[100,100]
@@ -68,6 +92,9 @@ function start(){
  ask()
 }
 function ask(){
+ limit=remaining=(9-stage)*1000
+ lastTick=performance.now()
+ tick()
  if(!deck.length){
   for(let a=1;a<=9;a++)if(!level||a===level)
    for(let b=1;b<=9;b++)deck.push([a,b])
@@ -91,11 +118,13 @@ function ask(){
  })
 }
 function answer(btn){
- if(attack||ended||panel.open)return
- if(sound&&!audio&&window.AudioContext)audio=new AudioContext()
- audio?.resume()
- setSound()
- const [a,b]=question,n=a*b,ok=+btn.value===n
+ if(attack||ended||panel.open||document.hidden)return
+ if(btn){
+  tick()
+  if(attack)return
+  unlock()
+ }
+ const [a,b]=question,n=a*b,ok=btn&&+btn.value===n
  total++
  if(ok){correct++;best=Math.max(best,++combo)}
  else{
@@ -111,8 +140,8 @@ function answer(btn){
  }
  $('sum').querySelector('span').textContent=n
  $('combo').innerHTML='<b>'+combo+'</b>コンボ'
- $('hint').textContent=ok?(special?'必殺技！　天空波！':'正解！　'+(combo%3===1?'パンチ！':'キック！')):'おしい！　'+a+' × '+b+' は '+n+' だよ'
- attack={time:performance.now(),side:ok?0:1,special,damage:ok?(special?30:10):20,hit:false}
+ $('hint').textContent=ok?(special?'必殺技！　天空波！':'正解！　'+(combo%3===1?'パンチ！':'キック！')):(btn?'おしい！　':'時間切れ！　')+a+' × '+b+' は '+n+' だよ'
+ attack={time:performance.now(),side:ok?0:1,timeout:!btn,special,damage:ok?(special?30:10):20,hit:false}
  tone(ok?450:210,ok?990:85,.22)
 }
 function impact(){
@@ -121,12 +150,13 @@ function impact(){
  hp[target]=Math.max(0,hp[target]-damage)
  bars[target].value=hp[target]
  ended=!hp[target]
- $('hit').textContent=ended?'K.O.':special?'SUPER!':side?'MISS!':combo+' HIT!'
+ $('hit').textContent=ended?'K.O.':special?'SUPER!':attack.timeout?'TIME UP!':side?'MISS!':combo+' HIT!'
  $('hit').style.color=side?'#ff8460':'#ffdf35'
  tone(special?450:230,35,special?.55:.29)
  if(special)tone(700,120,.45,.1)
 }
 function show(title,body=''){
+ panel.classList.remove('opening')
  panel.innerHTML='<h2>'+title+'</h2>'+body
  panel.showModal()
  music.pause()
@@ -138,7 +168,7 @@ function button(label,fn,cls='',parent=panel){
  el.className=cls
  parent.append(el)
 }
-function resume(){panel.close();setSound()}
+function resume(){lastTick=performance.now();panel.close();unlock()}
 function finish(){
  const won=hp[0]>0
  show(won?(stage===5?'全員撃破！':'勝利！'):'もう一度挑戦しよう！',
@@ -157,11 +187,24 @@ function grid(){
 }
 function cancel(){button('もどる',ended?finish:resume)}
 function levels(){
- show('練習する段をえらぼう','<p>選ぶと新しい試合が始まるよ</p>')
+ show('段をえらんでスタート！','<p>8秒以内に答えよう！ 時間切れで相手が攻撃！</p>')
+ panel.classList.add('opening')
+ const art=new Image()
+ art.src='cover.jpg?v=2'
+ art.alt='九九バトル'
+ panel.prepend(art)
  const box=grid()
  for(let n=1;n<=9;n++)button(n+'の段',()=>{level=n;stage=1;start()},level===n?'selected':'',box)
  button('すべての段',()=>{level=0;stage=1;start()},!level?'selected':'')
- cancel()
+ if(question)cancel()
+ else{
+  const toggle=document.createElement('button')
+  toggle.className='soundSwitch'
+  const sync=()=>{toggle.textContent=sound?'♪ 音あり':'♪ 音なし';toggle.setAttribute('aria-pressed',sound)}
+  toggle.onclick=()=>{$('sound').click();sync()}
+  sync()
+  panel.append(toggle)
+ }
 }
 function characters(){
  show('キャラクターをえらぼう','<p>選ぶと新しい試合が始まるよ</p>')
@@ -171,14 +214,14 @@ function characters(){
 }
 $('menu').onclick=()=>{
  if(attack)return
- show('第 '+stage+' 戦　／　全 5 戦','<p>正解で攻撃、まちがえると反撃！<br>3連続正解で必殺技が出るよ。<br>答えをタップ、または数字キー 1〜4</p>')
+ show('第 '+stage+' 戦　／　全 5 戦','<p>正解で攻撃！ まちがい・時間切れで反撃！<br>3連続正解で必殺技が出るよ。<br>答えをタップ、または数字キー 1〜4</p>')
  button('つづける',resume,'primary')
  button('段をえらぶ',levels)
  button('キャラクターをえらぶ',characters)
  button('この試合をやり直す',start)
 }
 $('level').onclick=()=>{if(!attack)levels()}
-panel.oncancel=e=>{e.preventDefault();if(!ended)resume()}
+panel.oncancel=e=>{e.preventDefault();if(question&&!ended)resume()}
 addEventListener('keydown',e=>{
  if(e.repeat||panel.open||e.metaKey||e.ctrlKey||e.altKey)return
  if(/^[1-4]$/.test(e.key))$('choices').children[e.key-1]?.click()
@@ -212,6 +255,7 @@ function burst(x,y,r,color){
  c.restore()
 }
 function draw(now){
+ tick()
  const W=ring.clientWidth,H=ring.clientHeight,d=Math.min(devicePixelRatio,2)
  if(ring.width!==Math.round(W*d)||ring.height!==Math.round(H*d)){
   ring.width=Math.round(W*d);ring.height=Math.round(H*d)
@@ -254,7 +298,8 @@ function draw(now){
  requestAnimationFrame(draw)
 }
 Promise.all([bg,moves,...heroes].map(img=>img.decode())).then(()=>{
- start()
+ portraits()
+ levels()
  $('sound').setAttribute('aria-pressed',sound)
  if(!sound)setSound()
  requestAnimationFrame(draw)

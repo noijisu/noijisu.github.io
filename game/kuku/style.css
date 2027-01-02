@@ -58,3 +58,25 @@ progress{height:3.6vw;border-width:2px;outline-width:1px}i{font-size:7vw}#hit{fo
 @media(max-height:500px){header{height:40px}header button,a{height:32px}.hud{padding-top:1dvh}#hint{font-size:11px}progress{border-width:1px;outline-width:1px}small{vertical-align:1px;font-size:9px}section canvas{border-width:2px}}
 .stats{display:grid;grid-template-columns:1fr auto 1fr}
 #combo{text-align:right}
+.intro header,.intro footer,.intro .hud,.intro #timer{display:none}
+.intro main{background:center/cover url(../sky-clash/arena.jpg)}
+.intro #ring{visibility:hidden}
+#timer{position:absolute;bottom:1.6%;left:50%;transform:translateX(-50%);width:min(65vw,350px);border:2px solid white;border-radius:30px;overflow:hidden;background:#101a34ee;text-align:center;font-size:clamp(11px,1.9dvh,17px);line-height:1.6;box-shadow:0 2px 5px #0007}
+#timer strong{position:relative;text-shadow:0 1px 2px black}
+#time{position:absolute;inset:0;background:#2261c6;transform-origin:left}
+#timer.danger{background:#951f21;border-color:#ffed9a}
+.danger #time{background:#ed4917}
+.opening{padding:0 20px 16px;max-height:97dvh;background:linear-gradient(#233b71,#0b1530)}
+.opening img{display:block;width:calc(100% + 40px);margin:0 -20px 12px}
+.opening h2{margin:0;font-size:clamp(18px,5vw,23px)}
+.opening p{font-size:clamp(11px,3.3vw,14px);margin:4px 0}
+.opening .grid button{font-size:19px;border-bottom:3px solid #182749;background:#365797}
+.opening .grid .selected{background:var(--gold)}
+.soundSwitch{background:none;padding:4px;color:#badbff;font-size:14px}
+@media(max-height:670px){
+.opening img{display:none}
+.opening{padding:10px 16px}
+.opening button,.opening .grid button{font-size:16px;padding:7px;margin-top:5px}
+.opening .soundSwitch{padding:2px}
+}
+@media(max-height:500px){#timer{bottom:0;font-size:10px;line-height:1.35;border-width:1px;width:180px}}

@@ -4,7 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>九九バトル | SKY CLASH</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
+<body class="intro">
 <header>
 <a href="../" aria-label="ゲーム一覧"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></a>
 <h1>九九<span>バトル</span></h1>
@@ -19,6 +20,7 @@
 <i>VS</i>
 <section><canvas width="130" height="130"></canvas><div><b></b><small>CPU</small><progress max="100" value="100"></progress></div></section>
 </div>
+<div id="timer"><div id="time"></div><strong>相手の攻撃まで <b id="seconds"></b> 秒</strong></div>
 <div id="hit" aria-live="polite"></div>
 </main>
 <footer>
@@ -27,6 +29,6 @@
 <div id="hint"></div>
 </footer>
 <dialog id="panel"></dialog>
-<audio src="../sky-clash/battle.mp3" loop preload="none"></audio>
-<script src="game.js"></script>
+<audio src="../sky-clash/battle.mp3" loop preload="auto"></audio>
+<script src="game.js?v=2"></script>
 </html>
